@@ -483,9 +483,73 @@ if (dropZone) {
   });
 
   // Tap / Click pe item6 -> deschide galeria telefonului sau selectorul de fișiere
-  dropZone.addEventListener('click', () => {
-    mobileFileInput.click();
-  });
+ // Funcție reutilizabilă de Paste din Clipboard (imagine sau link)
+const pasteFromClipboardToItem6 = async () => {
+  try {
+    if (navigator.clipboard && navigator.clipboard.read) {
+      const clipboardItems = await navigator.clipboard.read();
+      for (const clipItem of clipboardItems) {
+        const imageType = clipItem.types.find((t) => t.startsWith('image/'));
+        if (imageType) {
+          const blob = await clipItem.getType(imageType);
+          const file = new File([blob], 'clipboard-photo.png', { type: imageType });
+          handleLocalFile(file);
+          setDropMessage('Poză lipită din Clipboard!');
+          return;
+        }
+      }
+    }
+
+    if (navigator.clipboard && navigator.clipboard.readText) {
+      const text = (await navigator.clipboard.readText()).trim();
+      if (text.startsWith('http://') || text.startsWith('https://')) {
+        handleExternalUrl(text);
+        setDropMessage('Link poză lipit!');
+        return;
+      }
+    }
+
+    alert('Nu ai nicio imagine sau link copiat în clipboard.');
+  } catch (err) {
+    console.error('Eroare clipboard:', err);
+    alert('Apasă „Permite” (Allow Paste) când browserul îți cere acces la clipboard.');
+  }
+};
+
+// Pe mobil: Tap scurt -> Galerie | Ținut apăsat (Long Press 0.6s) -> Paste din Clipboard
+let longPressTimer = null;
+let isLongPressTriggered = false;
+
+dropZone.addEventListener('touchstart', () => {
+  isLongPressTriggered = false;
+  longPressTimer = setTimeout(() => {
+    isLongPressTriggered = true;
+    pasteFromClipboardToItem6();
+  }, 600);
+}, { passive: true });
+
+dropZone.addEventListener('touchend', () => {
+  clearTimeout(longPressTimer);
+});
+
+dropZone.addEventListener('touchmove', () => {
+  clearTimeout(longPressTimer);
+});
+
+// Blochează meniul clasic al telefonului la ținut apăsat pe item6
+dropZone.addEventListener('contextmenu', (e) => {
+  e.preventDefault();
+});
+
+// Click / Tap scurt -> deschide Galeria (doar dacă nu a fost Long Press)
+dropZone.addEventListener('click', () => {
+  if (isLongPressTriggered) {
+    isLongPressTriggered = false;
+    return;
+  }
+  mobileFileInput.click();
+});
+
 
   mobileFileInput.addEventListener('change', (e) => {
     if (e.target.files && e.target.files.length > 0) {
