@@ -1,6 +1,6 @@
 {
-  "name": "Albumul Meu Foto",
-  "short_name": "Album Foto",
+  "name": "\u200B",
+  "short_name": "\u200B",
   "start_url": "/",
   "display": "standalone",
   "background_color": "#111111",
@@ -14,3 +14,4 @@
     }
   ]
 }
+
