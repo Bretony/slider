@@ -1,6 +1,6 @@
 {
-  "name": "\u200B",
-  "short_name": "\u200B",
+  "name": "Coding2go Album",
+  "short_name": "PestePoze",
   "start_url": "/",
   "display": "standalone",
   "background_color": "#111111",
@@ -14,4 +14,3 @@
     }
   ]
 }
-

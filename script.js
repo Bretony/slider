@@ -402,29 +402,40 @@ window.addEventListener('paste', (e) => {
 });
 
 // 2. Prin butonul "📋 Lipește din Clipboard" (ideal pentru Telefon)
+// 2. Prin butonul "📋 Lipește din Clipboard" (acceptă atât imagine, cât și link pe Telefon)
 const pasteClipboardBtn = document.getElementById('pasteClipboardBtn');
 if (pasteClipboardBtn) {
   pasteClipboardBtn.addEventListener('click', async () => {
     try {
-      if (!navigator.clipboard || !navigator.clipboard.read) {
-        alert('Browserul nu permite citirea directă a clipboard-ului. Folosește atingerea pe chenarul de sus pentru Galerie.');
-        return;
+      // Prima încercare: citire imagine directă din clipboard
+      if (navigator.clipboard && navigator.clipboard.read) {
+        const clipboardItems = await navigator.clipboard.read();
+        for (const clipItem of clipboardItems) {
+          const imageType = clipItem.types.find((t) => t.startsWith('image/'));
+          if (imageType) {
+            const blob = await clipItem.getType(imageType);
+            const file = new File([blob], 'clipboard-photo.png', { type: imageType });
+            handleLocalFile(file);
+            setDropMessage('Poză lipită din Clipboard!');
+            return;
+          }
+        }
       }
-      const clipboardItems = await navigator.clipboard.read();
-      for (const clipItem of clipboardItems) {
-        const imageType = clipItem.types.find((t) => t.startsWith('image/'));
-        if (imageType) {
-          const blob = await clipItem.getType(imageType);
-          const file = new File([blob], 'clipboard-photo.png', { type: imageType });
-          handleLocalFile(file);
-          setDropMessage('Poză lipită din Clipboard!');
+
+      // A doua încercare: dacă telefonul a copiat link-ul (URL-ul) pozei
+      if (navigator.clipboard && navigator.clipboard.readText) {
+        const text = (await navigator.clipboard.readText()).trim();
+        if (text.startsWith('http://') || text.startsWith('https://')) {
+          handleExternalUrl(text);
+          setDropMessage('Link poză lipit!');
           return;
         }
       }
-      alert('Nu ai nicio imagine copiată în clipboard momentan.');
+
+      alert('Nu am găsit o imagine sau un link valid în clipboard.');
     } catch (err) {
       console.error('Eroare clipboard:', err);
-      alert('Apasă „Permite” (Allow Paste) când browserul îți cere acces la clipboard.');
+      alert('Apasă „Permite” (Allow Paste) când telefonul îți cere acces la clipboard.');
     }
   });
 }
