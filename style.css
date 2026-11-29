@@ -4,22 +4,24 @@
   box-sizing: border-box;
 }
 
+html, body {
+  overflow-x: hidden;
+  width: 100%;
+}
+
 body {
-  min-height: 200vh;
-  padding-top: 200px;
+  min-height: 45vh;
+  padding-top: 260px;
   background-color: darkorange;
-  background-size: cover;
-  background-repeat: no-repeat;
-  background-position: center;
   font-family: 'Segoe UI', sans-serif;
 }
 
-/* --- NAVBAR CU BUTOANELE CENTRATE --- */
+/* --- NAVBAR --- */
 nav {
   position: fixed;
   top: 0;
   left: 0;
-  margin-top: 30px;
+  margin-top: 50px;
   width: 100%;
   height: 70px;
   z-index: 1000;
@@ -27,43 +29,49 @@ nav {
   box-shadow: 3px 3px 5px rgba(0, 0, 0, 0.3);
   display: flex;
   align-items: center;
-  justify-content: center; /* Centrează cele 2 butoane pe mijlocul barei */
+  justify-content: center;
   padding: 0 30px;
 }
 
-/* Logo-ul fixat în stânga pe Desktop */
 .logo {
   position: absolute;
   left: 30px;
-  width: 150px;
-  height: 50px;
+  width: auto;
+  min-width: 165px;
+  height: 52px;
+  padding: 0 16px;
   display: flex;
   justify-content: center;
   align-items: center;
-  border-radius: 10px;
-  font-weight: bold;
-  font-size: 1.1rem;
-  color: rgb(30, 39, 17);
-  transition: 0.2s;
+  border-radius: 12px;
+  font-weight: 800;
+  font-size: 1.35rem;
+  letter-spacing: 0.6px;
+  color: #1565c0;
+  background: linear-gradient(135deg, #ffffff 0%, #fff3e0 100%);
+  border: 2px solid orange;
+  box-shadow: 0 3px 10px rgba(255, 152, 0, 0.25);
+  transition: all 0.25s ease;
   cursor: pointer;
 }
 
 .logo:hover {
-  background-color: #9b4848;
-  border: 3px solid orange;
-  color: rgb(184, 206, 226);
+  background: linear-gradient(135deg, #1565c0 0%, #0d47a1 100%);
+  border-color: orange;
+  color: #ffffff;
+  transform: translateY(-1px);
+  box-shadow: 0 5px 14px rgba(13, 71, 161, 0.35);
 }
 
-/* Containerul celor 2 butoane pe mijloc */
+
 .header {
   display: flex;
   align-items: center;
   justify-content: center;
   gap: 20px;
-  background-color: transparent;
+  list-style: none;
 }
 
-/* STIL 100% IDENTIC PENTRU AMBELE BUTOANE (Hamburger + Login) */
 .menu-button,
 .particular {
   display: flex;
@@ -80,15 +88,29 @@ nav {
   font-size: 1rem;
   cursor: pointer;
   transition: 0.2s;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
 }
 
 .menu-button:hover,
 .particular:hover {
   border: 3px solid rgb(184, 206, 226);
-  background-color: transparent;
 }
 
-/* --- SIDEBAR (MENIUL VERTICAL PE TOT ECRANUL) --- */
+.menu-button a,
+.particular label {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  cursor: pointer;
+  color: inherit;
+  text-decoration: none;
+}
+
+/* --- SIDEBAR --- */
 .sidebar {
   position: fixed;
   top: 0;
@@ -134,316 +156,834 @@ nav {
   color: rgb(184, 206, 226);
 }
 
-#login-toggle {
+/* --- CHENAR ELEGANT PENTRU REZUMATELE DIN MENIU --- */
+.menu-summary-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(13, 71, 161, 0.55);
+  backdrop-filter: blur(6px);
+  z-index: 2500;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+}
+
+.menu-summary-overlay.active {
+  display: flex;
+}
+
+.menu-summary-card {
+  width: 100%;
+  max-width: 440px;
+  background: linear-gradient(145deg, #ffffff 0%, #f4f9ff 100%);
+  border: 3px solid orange;
+  border-radius: 18px;
+  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.35);
+  overflow: hidden;
+  animation: cardAppear 0.25s ease-out;
+}
+
+@keyframes cardAppear {
+  from { opacity: 0; transform: scale(0.92) translateY(10px); }
+  to   { opacity: 1; transform: scale(1) translateY(0); }
+}
+
+.menu-summary-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 14px 20px;
+  background: linear-gradient(135deg, #1565c0 0%, #0d47a1 100%);
+  color: #ffffff;
+  border-bottom: 2px solid orange;
+}
+
+.menu-summary-header h3 {
+  font-size: 1.2rem;
+  letter-spacing: 0.5px;
+}
+
+.menu-summary-close {
+  background: orange;
+  color: #1e2711;
+  border: none;
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  font-weight: bold;
+  font-size: 1rem;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: 0.2s;
+}
+
+.menu-summary-close:hover {
+  background: #ffffff;
+  transform: scale(1.08);
+}
+
+.menu-summary-body {
+  padding: 20px;
+  color: #1e2711;
+  font-size: 0.96rem;
+  line-height: 1.6;
+}
+
+.menu-summary-body p {
+  margin-bottom: 10px;
+}
+
+.menu-summary-body ul {
+  padding-left: 18px;
+  margin-top: 6px;
+}
+
+.menu-summary-body li {
+  margin-bottom: 6px;
+}
+
+/* --- TOGGLE-URI DE CONTROL (LOGIN + TRAPEZ) --- */
+#login-toggle,
+#trapez-toggle,
+#trapez-panel-toggle,
+#trapez-inside-toggle {
   display: none;
 }
 
-/* Când dai click pe Login, containerul se lipește exact la 120px (imediat sub navbar) */
-#login-toggle:checked ~ .container {
-  top: 120px;
-  margin-top: -240px;
-}
-/* --- ADAPTARE PENTRU MOBIL PORTRAIT (Să nu se suprapună Logo-ul peste butoane) --- */
-@media (max-width: 700px) {
-  nav {
-    justify-content: space-between;
-    padding: 0 15px;
-  }
-  .logo {
-    position: static;
-    width: auto;
-  }
-  .header {
-    gap: 10px;
-  }
-  .menu-button,
-  .particular {
-    width: 75px;
-  }
+#login-toggle:checked ~ .navbar-wrapper .particular {
+  border: 3px solid orange;
+  background-color: #fff3e0;
 }
 
-/* Centrare strictă pentru conținutul ambelor butoane */
-.menu-button,
-.particular,
-.menu-button a,
-.particular label {
-  display: flex !important;
-  align-items: center !important;
-  justify-content: center !important;
-  text-align: center !important;
-  padding: 0 !important;
-  margin: 0 !important;
-  line-height: 1 !important;
-}
-
-  /* ----------------------------------------------------------------------------
-  -------------------------------------------------------------------------------
-  Cream folosind display Flex, containerul principal in case se vor afla pozele */
-
-/* Adăugăm transition pe .container pentru mișcare lină */
+/* --- CONTAINER PRINCIPAL --- */
 .container {
   display: flex;
   justify-content: center;
   align-items: center;
-  scroll-margin-top: 100px; /* Distanța dorită față de marginea de sus */
-  position: sticky;
-  top: 220px; 
-  height: 650px;
+  position: relative;
+  top: 0;
+  height: 650px !important;
   padding: 50px;
   background-color: dodgerblue;
-  border: 1px solid black;
   overflow: hidden;
   z-index: 10;
-  
-  /* Mișcarea lină de 0.6 secunde */
-  transition: top 0.6s ease-in-out, margin-top 0.6s ease-in-out;
+  transition: transform 0.85s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-/* Când dai click pe Login (#login-toggle este bifat):
-   Containerul urcă lin până la 120px (imediat sub navbar!) */
+/* Reglajul tău exact pentru închidere etanșă */
 #login-toggle:checked ~ .container {
-  top: 120px;
-  margin-top: -340px; /* Îl ridică lin chiar dacă nu ai dat încă scroll */
+  transform: translateY(-144px);
 }
-/* Stil comun pentru toate cele 5 poze */
+
+/* --- POZELE DIN CARUSEL --- */
 .item1, .item2, .item3, .item4, .item5 {
-  position: absolute; /* Se suprapun în centru, apoi le mutăm cu transform */
+  position: absolute;
   width: 220px;
   height: 160px;
-  margin-top: 38px;
+  margin-top: 120px;
   background-size: cover;
   background-repeat: no-repeat;
   background-position: center;
   border-radius: 12px;
   box-shadow: 0 10px 20px rgba(0, 0, 0, 0.3);
-  color: rgb(184, 206, 226);
+  color: white;
+  text-shadow: 0 2px 5px rgba(0, 0, 0, 0.85);
   display: flex;
   align-items: flex-end;
   padding: 10px;
   font-weight: bold;
 }
-.item1:hover, .item2:hover, .item3:hover, .item4:hover, .item5:hover {
-  z-index: 100 !important;
-  cursor: pointer;
-  box-shadow: 0 15px 30px rgba(0, 0, 0, 0.6);
+
+
+@media (hover: hover) {
+  .item1:hover, .item2:hover, .item3:hover, .item4:hover, .item5:hover {
+    z-index: 100 !important;
+    cursor: pointer;
+    box-shadow: 0 15px 30px rgba(0, 0, 0, 0.6);
+  }
 }
 
-/* Imaginile individuale și decalajul sincronizat pe 20s (câte 4s per pas) */
-.item1 {
-  background-image: url(poze/poza_1.png);
-  animation: caruselAripi 20s infinite ease-in-out;
-  animation-delay: 0s;
-}
+.item1 { background-image: url(poze/poza_1.png); animation: caruselAripi 20s infinite ease-in-out 0s; }
+.item2 { background-image: url(poze/poza_2.png); animation: caruselAripi 20s infinite ease-in-out -4s; }
+.item3 { background-image: url(poze/poza_3.png); animation: caruselAripi 20s infinite ease-in-out -8s; }
+.item4 { background-image: url(poze/poza_4.png); animation: caruselAripi 20s infinite ease-in-out -12s; }
+.item5 { background-image: url(poze/poza_5.png); animation: caruselAripi 20s infinite ease-in-out -16s; }
 
-.item2 {
-  background-image: url(poze/poza_2.png);
-  animation: caruselAripi 20s infinite ease-in-out;
-  animation-delay: -4s; /* Pornește din poziția 2 */
-}
-
-.item3 {
-  background-image: url(poze/poza_3.png);
-  animation: caruselAripi 20s infinite ease-in-out;
-  animation-delay: -8s; /* Pornește direct din centru (vârf) în pauză de 3s */
-}
-
-.item4 {
-  background-image: url(poze/poza_4.png);
-  animation: caruselAripi 20s infinite ease-in-out;
-  animation-delay: -12s; /* Pornește din poziția 4 */
-}
-
-.item5 {
-  background-image: url(poze/poza_5.png);
-  animation: caruselAripi 20s infinite ease-in-out;
-  animation-delay: -16s; /* Pornește din poziția 5 */
-}
-
+/* --- ITEM 6 (ZONA DE DRAG & DROP + TAP PE MOBIL) --- */
 .item6 {
   position: absolute;
   width: 250px;
   height: 190px;
-  margin-top: -410px;
+  margin-top: -328px;
   background-size: cover;
   background-repeat: no-repeat;
   background-position: center;
   background-image: url(poze/drag-here.png);
   border-radius: 12px;
   box-shadow: 0 10px 20px rgba(0, 0, 0, 0.3);
-  color: rgb(184, 206, 226);
+  color: white;
   display: flex;
   align-items: flex-end;
+  justify-content: center;
   padding: 10px;
+  cursor: pointer;
+  z-index: 50;
 }
 
-/* --- ANIMAȚIE SINCRONIZATĂ (1s mișcare + 3s pauză pe fiecare poziție) --- */
+.item6:hover {
+  transform: scale(1.03);
+}
+
+.item6.drag-over {
+  border: 3px dashed orange;
+  box-shadow: 0 0 25px rgba(255, 165, 0, 0.8);
+  transform: scale(1.06);
+}
+
+.drop-status {
+  background: rgba(0, 0, 0, 0.65);
+  padding: 4px 10px;
+  border-radius: 6px;
+  font-size: 0.82rem;
+  font-weight: 600;
+  display: none;
+}
+
+.drop-status.visible {
+  display: inline-block;
+}
+
 @keyframes caruselAripi {
-  /* Poziția 1: Aripa stângă exterioară (Pauză 3s: 0% -> 15%) */
-  0%, 15% {
-    transform: translate(-360px, 80px) rotate(-25deg) scale(0.8);
-    z-index: 1;
-    opacity: 0.85;
-  }
-
-  /* Poziția 2: Aripa stângă interioară (Pauză 3s: 20% -> 35%) */
-  20%, 35% {
-    transform: translate(-190px, 30px) rotate(-12deg) scale(0.95);
-    z-index: 2;
-    opacity: 0.95;
-  }
-
-  /* Poziția 3: CENTRU / VÂRF (Pauză 3s: 40% -> 55%) */
-  40%, 55% {
-    transform: translate(0px, -20px) rotate(0deg) scale(1.15);
-    z-index: 3;
-    opacity: 1;
-  }
-
-  /* Poziția 4: Aripa dreaptă interioară (Pauză 3s: 60% -> 75%) */
-  60%, 75% {
-    transform: translate(190px, 30px) rotate(12deg) scale(0.95);
-    z-index: 2;
-    opacity: 0.95;
-  }
-
-  /* Poziția 5: Aripa dreaptă exterioară (Pauză 3s: 80% -> 95%) */
-  80%, 95% {
-    transform: translate(360px, 80px) rotate(25deg) scale(0.8);
-    z-index: 1;
-    opacity: 0.85;
-  }
-
-  /* Trecere lină înapoi la Poziția 1 (95% -> 100%) */
-  100% {
-    transform: translate(-360px, 80px) rotate(-25deg) scale(0.8);
-    z-index: 1;
-    opacity: 0.85;
-  }
+  0%, 15%   { transform: translate(-360px, 80px) rotate(-25deg) scale(0.8); z-index: 1; opacity: 0.85; }
+  20%, 35%  { transform: translate(-190px, 30px) rotate(-12deg) scale(0.95); z-index: 2; opacity: 0.95; }
+  40%, 55%  { transform: translate(0px, -20px) rotate(0deg) scale(1.15); z-index: 3; opacity: 1; }
+  60%, 75%  { transform: translate(190px, 30px) rotate(12deg) scale(0.95); z-index: 2; opacity: 0.95; }
+  80%, 95%  { transform: translate(360px, 80px) rotate(25deg) scale(0.8); z-index: 1; opacity: 0.85; }
+  100%      { transform: translate(-360px, 80px) rotate(-25deg) scale(0.8); z-index: 1; opacity: 0.85; }
 }
-
-
-/* =-=-==-=-=-=-=-=-=-=-=-=-=-=-=--=-=-=-=-=-=-=-=--==-=-
-=-=-=-=-=-=-=-=-=-=-=--==-=-=-=-=-=-=-=-=--=-=-=-=-=-=- */
-      /* Footer  */
-
-      .footer{
-
-        display: inline-block;
-        margin-top: 300px;
-        font-family: "Montserrat", sans-serif;
-        transform: translateX(80vw);
-        writing-mode: vertical-rl;   /* OBLIGATORIU: pune textul pe verticală */
-        text-orientation: upright;
-        
-      }
-
-      /* ==========================================================================
-   ADAPTARE PENTRU TABLETĂ ȘI TELEFON (RESPONSIVE)
-   ========================================================================== */
 
 /* ==========================================================================
-   INTERFAȚA DE MOBIL (PORTRAIT & LANDSCAPE SUB 900px)
+   --- PANOUL TRAPEZ GLISANT (ALBUM CLOUD INTEGRAT ÎN .CONTAINER) ---
    ========================================================================== */
-@media (max-width: 900px) {
+.trapez-drawer {
+  position: absolute !important;
+  top: 0 !important;
+  right: 0 !important;
+  margin: 0 !important;
+
+  /* Poziția implicită: retras în dreapta, lăsând vizibilă doar marginea/mânerul */
+  transform: translate3d(var(--tx, calc(8vw - 24px)), 0, 0);
+
+  height: 100%;
+  width: 8vw;
+  min-width: 8vw;
+  max-width: 38vw;
+
+  padding: 25px 15px 25px 28px;
+  box-sizing: border-box;
+  overflow: hidden;
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 12px;
+
+  color: white;
+  text-align: center;
+  z-index: 500;
+
+  transition: transform 2.45s cubic-bezier(0.22, 1, 0.36, 1),
+              width 2.45s cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: transform, width;
+}
+
+/* --- CELE 3 REGLAJE / TOGGLE-URI PENTRU TRAPEZ --- */
+
+/* 1. Toggle din exterior (butonul din pagină/navbar) -> scoate capul trapezului spre stânga */
+#trapez-toggle:checked ~ .container .trapez-drawer,
+#trapez-toggle:checked ~ .trapez-drawer {
+  transform: translate3d(0, 0, 0);
+}
+
+/* 2. Toggle-ul de extindere sau cel pus direct PE trapez -> deschide complet panoul albumului */
+#trapez-panel-toggle:checked ~ .container .trapez-drawer,
+#trapez-panel-toggle:checked ~ .trapez-drawer,
+#trapez-inside-toggle:checked ~ .container .trapez-drawer,
+.trapez-drawer:has(input[type="checkbox"]:checked) {
+  transform: translate3d(0, 0, 0);
+  width: 34vw;
+  padding-left: calc(8vw + 15px);
+}
+
+.trapez-drawer.is-dragging {
+  transition: none !important;
+  user-select: none;
+}
+
+.trapez-head {
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: 8vw;
+  z-index: -1;
+  pointer-events: none;
+}
+
+.trapez-head::before,
+.trapez-head::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: -1px;
+  height: 50.5%;
+  background-color: #1565c0;
+}
+
+.trapez-head::before {
+  top: 0;
+  border-top-left-radius: 22px;
+  transform: skewY(-18deg);
+  transform-origin: top right;
+}
+
+.trapez-head::after {
+  bottom: 0;
+  border-bottom-left-radius: 22px;
+  transform: skewY(18deg);
+  transform-origin: bottom right;
+}
+
+.trapez-body-ext {
+  position: absolute;
+  left: 8vw;
+  right: 0;
+  top: 0;
+  bottom: 0;
+  background-color: #1565c0;
+  z-index: -1;
+  pointer-events: none;
+}
+
+.left-band-top,
+.left-band-bottom {
+  position: absolute;
+  left: 0;
+  width: 13px;
+  background-color: #0d47a1;
+  box-shadow: -3px 0 10px rgba(0, 0, 0, 0.35);
+  z-index: 501;
+  pointer-events: none;
+}
+
+.left-band-top {
+  top: 10px;
+  height: calc(50% - 30px);
+  border-radius: 7px 7px 3px 3px;
+  transform: skewY(-18deg);
+  transform-origin: bottom center;
+}
+
+.left-band-bottom {
+  bottom: 10px;
+  height: calc(50% - 30px);
+  border-radius: 3px 3px 7px 7px;
+  transform: skewY(18deg);
+  transform-origin: top center;
+}
+
+.resize-handle {
+  position: absolute;
+  left: 2px;
+  top: 50%;
+  transform: translateY(-50%);
+
+  width: 34px;
+  height: 44px;
+  background: transparent;
+  border: none;
+  cursor: ew-resize;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  padding: 0;
+  z-index: 505;
+  touch-action: none;
+}
+
+.resize-handle::before,
+.resize-handle::after {
+  content: "";
+  display: block;
+  width: 3px;
+  height: 18px;
+  background-color: orange;
+  border-radius: 2px;
+  box-shadow: -1px 0 4px rgba(0, 0, 0, 0.4);
+  transition: background-color 0.2s, transform 0.2s;
+}
+
+.resize-handle:hover::before,
+.resize-handle:hover::after {
+  background-color: #ffffff;
+  transform: scaleY(1.15);
+}
+
+/* Butonul / Label-ul aflat direct PE trapez */
+.trapez-toggle-btn {
+  position: absolute;
+  left: 18px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  background-color: #0d47a1;
+  border: 2px solid orange;
+  color: white;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+z-index: 510;
+transition: transform 2.5s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.2s;
+}
+.trapez-toggle-btn:hover {
+background-color: orange;
+color: rgb(30, 39, 17);
+}
+/* --- ELEMENTELE ALBUMULUI DIN PANOUL TRAPEZ --- */
+.trapez-content {
+width: 100%;
+height: 100%;
+min-width: 0;
+overflow: hidden;
+display: flex;
+flex-direction: column;
+align-items: stretch;
+justify-content: flex-start;
+gap: 10px;
+transition: opacity 0.25s ease;
+}
+.album-title {
+font-size: 1.15rem;
+letter-spacing: 0.5px;
+border-bottom: 2px solid rgba(255, 255, 255, 0.25);
+padding-bottom: 6px;
+white-space: nowrap;
+}
+.upload-box {
+display: flex;
+flex-direction: column;
+gap: 8px;
+background: rgba(13, 71, 161, 0.6);
+padding: 10px;
+border-radius: 10px;
+border: 1px solid orange;
+}
+.trapez-input {
+width: 100%;
+padding: 8px 12px;
+border-radius: 8px;
+border: 2px solid transparent;
+outline: none;
+font-size: 0.9rem;
+font-family: inherit;
+}
+.trapez-input:focus {
+border-color: orange;
+}
+.trapez-btn {
+padding: 8px 14px;
+border: 2px solid orange;
+border-radius: 8px;
+background-color: white;
+color: rgb(30, 39, 17);
+font-weight: 700;
+cursor: pointer;
+transition: 0.2s;
+white-space: nowrap;
+}
+.trapez-btn:hover:not(:disabled) {
+background-color: orange;
+color: white;
+}
+.trapez-btn:disabled {
+opacity: 0.6;
+cursor: wait;
+}
+.album-list {
+flex: 1;
+overflow-y: auto;
+display: flex;
+flex-direction: column;
+gap: 8px;
+padding-right: 4px;
+}
+.album-list::-webkit-scrollbar {
+width: 6px;
+}
+.album-list::-webkit-scrollbar-thumb {
+background: rgba(255, 255, 255, 0.35);
+border-radius: 3px;
+}
+.album-card {
+display: flex;
+align-items: center;
+gap: 10px;
+background: rgba(255, 255, 255, 0.14);
+padding: 6px 8px;
+border-radius: 10px;
+transition: background-color 0.2s, transform 0.15s;
+}
+.album-card:hover {
+background: rgba(255, 255, 255, 0.24);
+}
+.album-thumb {
+width: 52px;
+height: 42px;
+object-fit: cover;
+border-radius: 6px;
+flex-shrink: 0;
+border: 1px solid rgba(255, 255, 255, 0.4);
+cursor: pointer;
+}
+.album-info {
+flex: 1;
+text-align: left;
+overflow: hidden;
+cursor: pointer;
+}
+.album-name {
+font-size: 0.88rem;
+font-weight: 600;
+white-space: nowrap;
+overflow: hidden;
+text-overflow: ellipsis;
+display: block;
+}
+.album-actions {
+display: flex;
+gap: 5px;
+}
+.btn-select,
+.btn-delete {
+border: none;
+border-radius: 6px;
+padding: 5px 8px;
+font-size: 0.78rem;
+font-weight: bold;
+cursor: pointer;
+transition: 0.15s;
+}
+.btn-select {
+background-color: orange;
+color: rgb(30, 39, 17);
+}
+.btn-select:hover {
+background-color: #ffb74d;
+}
+.btn-delete {
+background-color: #d32f2f;
+color: white;
+}
+.btn-delete:hover {
+background-color: #f44336;
+}
+.album-empty {
+font-size: 0.85rem;
+opacity: 0.8;
+margin-top: 20px;
+}
+/* --- FOOTER --- */
+.footer-wrapper {
+margin-top: -90px;
+position: relative;
+z-index: 20;
+width: 100%;
+padding: 40px 20px;
+display: flex;
+justify-content: flex-end;
+align-items: center;
+}
+.footer {
+color: rgb(30, 39, 17);
+font-weight: bold;
+font-size: 1.05rem;
+}
+
+
+/* ==========================================================================
+   --- ADAPTARE PENTRU TELEFON (PORTRAIT + LANDSCAPE PÂNĂ LA 950px) ---
+   ========================================================================== */
+@media (max-width: 950px) and (pointer: coarse) {
   body {
-    padding-top: 260px;
+    padding-top: 130px;
   }
 
   nav {
-    height: auto;
-    padding: 8px 12px;
-    margin-top: 10px;
+    margin-top: 12px;
+    height: 60px;
+    justify-content: space-between;
+    padding: 0 12px;
   }
 
-  nav ul {
-    flex-direction: column;
+    .logo {
+    position: static;
+    width: auto;
+    min-width: auto;
+    height: 42px;
+    padding: 0 12px;
+    font-size: 1.12rem;
+  }
+
+  .header {
     gap: 6px;
   }
 
-  .logo {
-    height: 32px;
-    font-size: 1rem;
-  }
-
-  /* Grila pe 2 rânduri x 3 coloane */
-  .header {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    grid-template-rows: repeat(2, 40px);
-    width: 100%;
-    max-width: 100%;
-    height: auto;
-    gap: 5px;
-  }
-
-  /* Rândul 1: Hamburger (1), Blog (2), Products (3) */
-  .menu-button {
-    display: flex !important;
-    order: 1;
-  }
-  .header li:nth-child(2) { order: 2; } /* Blog */
-  .header li:nth-child(3) { order: 3; } /* Products */
-
-  /* Rândul 2: Login (4), About (5), Forum (6) */
-  .header li.particular   { order: 4; max-width: 100%; } /* Login */
-  .header li:nth-child(4) { order: 5; } /* About */
-  .header li:nth-child(5) { order: 6; } /* Forum */
-
-  .header a,
-  .header label,
-  .header li:hover,
-  .menu-button a {
-    width: 100%;
-    max-width: 100%;
-    height: 100%;
+  .menu-button,
+  .particular {
+    width: auto;
+    min-width: 68px;
+    height: 38px;
+    padding: 0 8px;
     font-size: 0.85rem;
-    padding: 0;
   }
 
-  /* Adaptăm containerul și pozele ca să încapă pe ecranul telefonului */
   .container {
-    top: 165px;
-    height: 480px;
-    padding: 20px;
+    height: 550px !important;
+    padding: 20px 10px;
+  }
+
+  /* PORTRAIT: Închidere etanșă exact sub navbar (130px padding - 72px navbar = 58px) */
+  #login-toggle:checked ~ .container {
+    transform: translateY(-58px);
+  }
+
+  /* Zona de drop / tap pe mobil (item6) */
+  .item6 {
+    width: 170px;
+    height: 130px;
+    margin-top: -310px;
+  }
+
+  /* Pozele din carusel dimensionate pentru ecranul vertical al telefonului */
+  .item1, .item2, .item3, .item4, .item5 {
+    width: 145px;
+    height: 110px;
+    margin-top: 110px;
+    font-size: 0.82rem;
+    padding: 6px;
+  }
+
+  @keyframes caruselAripi {
+    0%, 15%   { transform: translate(-115px, 55px) rotate(-20deg) scale(0.75); z-index: 1; opacity: 0.85; }
+    20%, 35%  { transform: translate(-65px, 20px) rotate(-10deg) scale(0.9); z-index: 2; opacity: 0.95; }
+    40%, 55%  { transform: translate(0px, -15px) rotate(0deg) scale(1.12); z-index: 3; opacity: 1; }
+    60%, 75%  { transform: translate(65px, 20px) rotate(10deg) scale(0.9); z-index: 2; opacity: 0.95; }
+    80%, 95%  { transform: translate(115px, 55px) rotate(20deg) scale(0.75); z-index: 1; opacity: 0.85; }
+    100%      { transform: translate(-115px, 55px) rotate(-20deg) scale(0.75); z-index: 1; opacity: 0.85; }
+  }
+
+  /* Mâner trapez mai îngust (24px) decât cei 34px inițiali, între bară și conținut */
+  
+  /* Cele 2 liniuțe fix în extremitatea stângă (left: 0), în cadrul barei de 13px */
+  .resize-handle {
+    left: 0;
+    width: 13px;
+    height: 44px;
+    gap: 3px;
+    background: transparent;
+    border: none;
+    box-shadow: none;
+  }
+
+  .resize-handle::before,
+  .resize-handle::after {
+    width: 2.5px;
+    height: 18px;
+    background-color: #ffffff;
+  }
+
+  /* Culoare portocalie pe poziția închis, în cadrul barei */
+  .trapez-drawer.is-closed .resize-handle::before,
+  .trapez-drawer.is-closed .resize-handle::after {
+    background-color: orange;
+  }
+
+  .trapez-drawer {
+    max-width: 78vw;
+    transform: translate3d(var(--tx, calc(14vw - 34px)), 0, 0);
+  }
+
+  #trapez-panel-toggle:checked ~ .container .trapez-drawer,
+  #trapez-panel-toggle:checked ~ .trapez-drawer,
+  #trapez-inside-toggle:checked ~ .container .trapez-drawer,
+  .trapez-drawer:has(input[type="checkbox"]:checked) {
+    width: 78vw;
+    padding-left: calc(14vw + 10px);
+  }
+
+  .trapez-head {
+    width: 14vw;
+  }
+
+  .trapez-body-ext {
+    left: 14vw;
+  }
+
+  /* PORTRAIT: Semnătura George jos, pe mijlocul zonei portocalii */
+  .footer-wrapper {
+    margin-top: 18px;
+    padding: 16px 20px 28px 20px;
+    justify-content: center;
+    transition: transform 0.85s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  #login-toggle:checked ~ .footer-wrapper {
+    transform: translateY(-29px);
+  }
+
+    /* Mărire la atingere (tap) DOAR pentru item3 */
+  /* Mărire lină la atingere (tap) DOAR pentru item3, fără border */
+  /* Mărire lină la atingere (tap) pentru orice poză atinsă din carusel, fără border */
+  .item1.is-tapped,
+  .item2.is-tapped,
+  .item3.is-tapped,
+  .item4.is-tapped,
+  .item5.is-tapped {
+    scale: 1.35;
+    z-index: 200 !important;
+    box-shadow: 0 18px 35px rgba(0, 0, 0, 0.75);
+    transition: scale 0.25s ease;
+  }
+
+
+}
+
+/* ==========================================================================
+   --- OPTIMIZARE SPECIFICĂ PENTRU TELEFON PE LANDSCAPE ---
+   ========================================================================== */
+@media (max-height: 500px) and (orientation: landscape) and (pointer: coarse) {
+  body {
+    padding-top: 0;
+    padding-left: 22vw;
+  }
+
+  /* Mini-panou alb vertical în stânga (22vw lățime) */
+  nav {
+    position: fixed;
+    top: 0;
+    left: 0;
+    margin-top: 0;
+    width: 22vw;
+    height: 75vh;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    padding: 12px 6px;
+    border-bottom-right-radius: 16px;
+    box-shadow: 3px 3px 10px rgba(0, 0, 0, 0.35);
+  }
+
+  .logo {
+    position: static;
+    width: 95%;
+    height: auto;
+    padding: 5px 4px;
+    font-size: 0.92rem;
+    text-align: center;
+    margin-bottom: 2px;
+  }
+
+  .header {
+    flex-direction: column;
+    width: 100%;
+    gap: 8px;
+  }
+
+  .menu-button,
+  .particular {
+    width: 90%;
+    height: 36px;
+    font-size: 0.82rem;
+  }
+
+  .container {
+    top: 0;
+    width: 100%;
+    height: 100vh !important;
+    padding: 10px;
+    border-top: none;
+    border-bottom: none;
   }
 
   #login-toggle:checked ~ .container {
-    top: 145px;
-    margin-top: -120px;
+    transform: translateY(-35px);
   }
 
-  .item1, .item2, .item3, .item4, .item5 {
-    width: 130px;
-    height: 95px;
-    margin-top: 80px;
-    font-size: 0.8rem;
-  }
-
+  /* Avatar / zona de drop (item6): dimensiune sincronizată 1:1 cu item3 în prim-plan (165x114px) */
   .item6 {
-    width: 160px;
-    height: 120px;
-    margin-top: -270px;
+    top: 35px;
+    bottom: auto;
+    margin-top: 0;
+    width: 165px;
+    height: 114px;
   }
 
-  /* Micșorăm distanța aripilor pe mobil ca să nu iasă pozele din ecran */
+  /* LANDSCAPE: Pozele din carusel (145x100px * 1.14 scale = 165x114px, identic cu item6!) */
+  .item1, .item2, .item3, .item4, .item5 {
+    top: 0;
+    bottom: 48px;
+    margin-top: 181px;
+    width: 145px;
+    height: 100px;
+    font-size: 0.8rem;
+    padding: 6px;
+  }
+
+  /* Evantai compact pe verticală (+32px la margini în loc de +60px) -> ZERO colțuri ciuntite jos */
   @keyframes caruselAripi {
-    0%, 15%   { transform: translate(-130px, 50px) rotate(-22deg) scale(0.75); z-index: 1; opacity: 0.85; }
-    20%, 35%  { transform: translate(-70px, 20px) rotate(-10deg) scale(0.9);  z-index: 2; opacity: 0.95; }
-    40%, 55%  { transform: translate(0px, -10px) rotate(0deg) scale(1.1);     z-index: 3; opacity: 1; }
-    60%, 75%  { transform: translate(70px, 20px) rotate(10deg) scale(0.9);    z-index: 2; opacity: 0.95; }
-    80%, 95%  { transform: translate(130px, 50px) rotate(22deg) scale(0.75);  z-index: 1; opacity: 0.85; }
-    100%      { transform: translate(-130px, 50px) rotate(-22deg) scale(0.75); z-index: 1; opacity: 0.85; }
+    0%, 15%   { transform: translate(-25vw, 32px) rotate(-16deg) scale(0.82); z-index: 1; opacity: 0.88; }
+    20%, 35%  { transform: translate(-13vw, 14px) rotate(-8deg) scale(0.96); z-index: 2; opacity: 0.95; }
+    40%, 55%  { transform: translate(0px, -6px) rotate(0deg) scale(1.14); z-index: 3; opacity: 1; }
+    60%, 75%  { transform: translate(13vw, 14px) rotate(8deg) scale(0.96); z-index: 2; opacity: 0.95; }
+    80%, 95%  { transform: translate(25vw, 32px) rotate(16deg) scale(0.82); z-index: 1; opacity: 0.88; }
+    100%      { transform: translate(-25vw, 32px) rotate(-16deg) scale(0.82); z-index: 1; opacity: 0.88; }
+  }
+
+  /* Semnătura George în stânga jos, sub mini-panoul alb */
+  .footer-wrapper {
+    position: fixed;
+    left: 0;
+    bottom: 0;
+    width: 22vw;
+    height: 25vh;
+    margin-top: 0;
+    padding: 6px;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    z-index: 1001;
+  }
+
+  .footer {
+    font-size: 0.8rem;
+    line-height: 1.2;
+  }
+
+  #login-toggle:checked ~ .footer-wrapper {
+    transform: none;
   }
 }
 
-/* Ajustare suplimentară strict pentru telefon întors pe orizontală (Landscape) */
-@media (max-width: 900px) and (orientation: landscape) {
-  .sidebar {
-    width: 220px;
-    padding-top: 10px;
-    overflow-y: auto;
-  }
-  .sidebar li {
-    height: 42px;
-  }
-}
+
+
+

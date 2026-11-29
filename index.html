@@ -1,64 +1,180 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="manifest" href="manifest.json">
+    <link rel="apple-touch-icon" href="icon-512.png">
+    <meta name="theme-color" content="#111111">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>BLUR</title>
-  <link rel="stylesheet" href="style.css">
-</head>
+    <script src="https://jsdelivr.net"></script>
+    <link rel="stylesheet" href="style.css" />
+  </head>
 
+  <body>
+    <!-- 1. Checkbox-ul invizibil care ține minte starea de click pe Login -->
+    <input type="checkbox" id="login-toggle" />
 
-<body>
-  <!-- 1. Checkbox-ul invizibil care ține minte starea de click pe Login -->
-    <input type="checkbox" id="login-toggle">
-
-    <!-- 2. Meniul lateral (Sidebar) care se deschide la click pe Hamburger -->
+    <!-- 2. Meniul lateral (Sidebar) -->
+       <!-- 2. Meniul lateral (Sidebar) -->
     <ul class="sidebar">
-        <li class="close-button" onclick="hideSidebar()">
-            <a href="#"><svg xmlns="http://www.w3.org/2000/svg" height="24" viewBox="0 -960 960 960" width="24"><path d="m256-200-56-56 224-224-224-224 56-56 224 224 224-224 56 56-224 224 224 224-56 56-224-224-224 224Z"/></svg></a>
-        </li>
-        <li><a href="#">Info</a></li>
-        <li><a href="#">Products</a></li>
-        <li><a href="#">About</a></li>
-        <li><a href="#">Forum</a></li>
-        <!-- <li><label for="login-toggle" onclick="hideSidebar()">Login</label></li> -->
+      <li class="close-button" onclick="hideSidebar()">
+        <a href="javascript:void(0)">
+          <svg
+            xmlns="http://w3.org"
+            height="24"
+            viewBox="0 -960 960 960"
+            width="24"
+          >
+            <path
+              d="m256-200-56-56 224-224-224-224 56-56 224 224 224-224 56 56-224 224 224 224-56 56-224-224-224 224Z"
+            />
+          </svg>
+        </a>
+      </li>
+      <li><a href="javascript:void(0)" onclick="openMenuSummary('info')">Info</a></li>
+      <li><a href="javascript:void(0)" onclick="openMenuSummary('products')">Products</a></li>
+      <li><a href="javascript:void(0)" onclick="openMenuSummary('about')">About</a></li>
+      <li><a href="javascript:void(0)" onclick="openMenuSummary('forum')">Forum</a></li>
     </ul>
 
-    <!-- 3. Bara principală de navigare (Desktop + Mobil pe 2 rânduri) -->
-    <div class="navbar-wrapper">
-        <nav>
-            <ul>
-                <li class="logo">Coding2go</li>
-                <div class="header">
-                    <li class="menu-button" onclick="showSidebar()">
-                        <a href="#"><svg xmlns="http://www.w3.org/2000/svg" height="24" viewBox="0 -960 960 960" width="24"><path d="M120-240v-80h720v80H120Zm0-200v-80h720v80H120Zm0-200v-80h720v80H120Z"/></svg></a>
-                    </li>
-                    <!-- <li class="hideOnMobile"><a href="#">Info</a></li>
-                    <li class="hideOnMobile"><a href="#">Products</a></li>
-                    <li class="hideOnMobile"><a href="#">About</a></li>
-                    <li class="hideOnMobile"><a href="#">Forum</a></li> -->
-                    
-                    <!-- Butonul Login rămâne <label> ca să funcționeze animația containerului -->
-                    <li class="hideOnMobile particular">
-                        <label for="login-toggle">Login</label>
-                    </li>
-                </div>
-            </ul>
-        </nav>
+    <!-- Chenar elegant cu rezumatul secțiunii alese din meniu -->
+    <div class="menu-summary-overlay" id="menuSummaryOverlay" onclick="closeMenuSummary()">
+      <div class="menu-summary-card" onclick="event.stopPropagation()">
+        <div class="menu-summary-header">
+          <h3 id="menuSummaryTitle">Titlu</h3>
+          <button type="button" class="menu-summary-close" onclick="closeMenuSummary()">✕</button>
+        </div>
+        <div class="menu-summary-body" id="menuSummaryBody"></div>
+      </div>
     </div>
-      <div class="container">
-    <div class="item1">poza_1</div>
-    <div class="item2">poza_2</div>
-    <div class="item3">poza_3</div>
-    <div class="item4">poza_4</div>
-    <div class="item5">poza_5</div>
-    <div class="item6"></div>
+
+
+    <!-- 3. Bara principală de navigare -->
+    <div class="navbar-wrapper">
+      <nav>
+        <div class="logo">Coding2go</div>
+        <ul class="header">
+          <li class="menu-button" onclick="showSidebar()">
+            <a href="javascript:void(0)">
+              <svg
+                xmlns="http://w3.org"
+                height="24"
+                viewBox="0 -960 960 960"
+                width="24"
+              >
+                <path
+                  d="M120-240v-80h720v80H120Zm0-200v-80h720v80H120Zm0-200v-80h720v80H120Z"
+                />
+              </svg>
+            </a>
+          </li>
+          <li class="particular">
+            <label for="login-toggle">Login</label>
+          </li>
+        </ul>
+      </nav>
+    </div>
+
+    <!-- 4. Containerul principal -->
+    <div class="container">
+      <div class="item1">poza_1</div>
+      <div class="item2">poza_2</div>
+      <div class="item3">poza_3</div>
+      <div class="item4">poza_4</div>
+      <div class="item5">poza_5</div>
+         <!-- Zona de Drop (Desktop/Extern) & Tap (Mobil) -->
+      <div class="item6" id="dropZoneItem6" title="Trage o poză aici (PC / site extern) sau apasă pe mobil">
+        <span class="drop-status" id="dropStatus"></span>
+      </div>
+      <input type="file" id="mobileFileInput" accept="image/*" hidden />
+      
+
+    <!-- 4.5. Panoul lateral Trapez Glisant (integrat la 650px înălțime) -->
+    <aside class="trapez-drawer" id="trapezDrawer">
+      <div class="trapez-head"></div>
+      <div class="trapez-body-ext"></div>
+
+      <!-- Banda de 13px pe stânga cu box-shadow și pauză de 20px la mijloc -->
+      <div class="left-band-top"></div>
+      <div class="left-band-bottom"></div>
+
+      <!-- Butonul de acces-comandă (2 liniuțe verticale) -->
+      <button
+        type="button"
+        class="resize-handle"
+        id="resizeHandle"
+        title="Click sau trage spre stânga"
+        aria-label="Deschide sau redimensionează panoul"
+      ></button>
+
+      <!-- Conținutul cu flux flex real de sus în jos -->
+     <!-- Conținutul cu flux flex real de sus în jos -->
+                <div class="trapez-content" id="trapezContent">
+          <h3 class="album-title">Album Cloud</h3>
+
+          <!-- Zona de salvare rapidă (apare când ai pus o poză pe item6) -->
+          <div class="upload-box" id="uploadBox" style="display: none;">
+            <input
+              type="text"
+              id="photoTitleInput"
+              class="trapez-input"
+              placeholder="Scrie numele pozei..."
+              maxlength="40"
+            />
+            <button type="button" class="trapez-btn" id="saveToCloudBtn">
+              Salvează în Cloud
+            </button>
+          </div>
+
+          <!-- Selector de prezentare: Exact 5 poze -->
+          <div class="set-controls" style="display: flex; flex-direction: column; gap: 6px; margin-bottom: 8px;">
+            <button
+              type="button"
+              class="trapez-btn"
+              id="applySetBtn"
+              disabled
+              style="opacity: 0.6;"
+            >
+              Selectează 5 poze (0/5)
+            </button>
+
+            <!-- Dropdown cu seturile salvate anterior (Rezervorul de seturi) -->
+            <select id="savedSetsSelect" class="trapez-input" style="cursor: pointer;">
+              <option value="">📂 Seturi anterioare (0)...</option>
+            </select>
+          </div>
+
+          <!-- Căutare live în rezervorul de poze -->
+          <input
+            type="search"
+            id="albumSearchInput"
+            class="trapez-input"
+            placeholder="🔍 Caută în rezervor..."
+          />
+
+          <!-- Rezervorul cu toate pozele sincronizate din Cloud -->
+          <div class="album-list" id="albumList">
+            <p class="album-empty">Se încarcă albumul...</p>
+          </div>
+        </div>
+
+    </aside>
 </div>
 
+    <!-- 5. Footer curat -->
+    <div class="footer-wrapper">
+      <footer>
+        <div class="footer">©george [20NOV26]</div>
+      </footer>
+    </div>
 
-    <div class="footer">&#169;george</div>
-    <script src="script.js">  
-    </script>
-    
-</body>
+    <script src="script.js"></script>
+    <script>
+  if ('serviceWorker' in navigator) {
+    navigator.serviceWorker.register('sw.js');
+  }
+</script>
+
+  </body>
 </html>
