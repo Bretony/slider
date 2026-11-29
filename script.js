@@ -380,6 +380,54 @@ const handleExternalUrl = (url) => {
   applyVisibleWidth(window.innerWidth * getMaxRatio());
   photoTitleInput.focus();
 };
+// ============================================================================
+// 5.5. LIPIRE POZĂ DIN CLIPBOARD (CTRL+V PE PC + BUTON PASTE PE TELEFON)
+// ============================================================================
+// 1. Oriunde în pagină cu Ctrl + V (PC / Laptop)
+window.addEventListener('paste', (e) => {
+  const items = e.clipboardData && e.clipboardData.items;
+  if (!items) return;
+
+  for (const item of items) {
+    if (item.type.startsWith('image/')) {
+      const file = item.getAsFile();
+      if (file) {
+        e.preventDefault();
+        handleLocalFile(file);
+        setDropMessage('Poză lipită din Clipboard!');
+      }
+      break;
+    }
+  }
+});
+
+// 2. Prin butonul "📋 Lipește din Clipboard" (ideal pentru Telefon)
+const pasteClipboardBtn = document.getElementById('pasteClipboardBtn');
+if (pasteClipboardBtn) {
+  pasteClipboardBtn.addEventListener('click', async () => {
+    try {
+      if (!navigator.clipboard || !navigator.clipboard.read) {
+        alert('Browserul nu permite citirea directă a clipboard-ului. Folosește atingerea pe chenarul de sus pentru Galerie.');
+        return;
+      }
+      const clipboardItems = await navigator.clipboard.read();
+      for (const clipItem of clipboardItems) {
+        const imageType = clipItem.types.find((t) => t.startsWith('image/'));
+        if (imageType) {
+          const blob = await clipItem.getType(imageType);
+          const file = new File([blob], 'clipboard-photo.png', { type: imageType });
+          handleLocalFile(file);
+          setDropMessage('Poză lipită din Clipboard!');
+          return;
+        }
+      }
+      alert('Nu ai nicio imagine copiată în clipboard momentan.');
+    } catch (err) {
+      console.error('Eroare clipboard:', err);
+      alert('Apasă „Permite” (Allow Paste) când browserul îți cere acces la clipboard.');
+    }
+  });
+}
 
 // Evenimente Drag & Drop pe item6
 if (dropZone) {
