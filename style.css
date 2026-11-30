@@ -16,6 +16,43 @@ body {
   font-family: 'Segoe UI', sans-serif;
 }
 
+/* -=-=-=-=-=-=---=-=--=-=-=--=-=-=--==--=-=-
+SPLASH BANNER
+=-=-=--=--=-=--=-=-=--=-==--=-=-=-=-=--=-=- */
+
+/* Ecran complet alb peste tot site-ul */
+.splash-banner {
+  position: fixed;
+  inset: 0; /* Acoperă 100% din ecran (top, right, bottom, left = 0) */
+  width: 100vw;
+  height: 100dvh;
+  background-color: #ffffff !important; /* Fundal complet alb */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 999999; /* Stă peste trapez, carusel și meniu */
+  opacity: 1;
+  visibility: visible;
+  transition: opacity 0.5s ease, visibility 0.5s ease;
+}
+
+/* Sigla la dimensiunea exactă de 512px (dar adaptabilă pe ecrane mai mici de 512px, ex. telefon) */
+.splash-logo {
+  width: 512px;
+  height: 512px;
+  max-width: 85vw;  /* Pe telefon în portrait/landscape nu iese din ecran */
+  max-height: 85dvh;
+  object-fit: contain;
+  display: block;
+}
+
+/* Clasa care îl face să dispară lin după 2 secunde */
+.splash-banner.hide {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+
 /* --- NAVBAR --- */
 nav {
   position: fixed;

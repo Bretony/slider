@@ -81,10 +81,14 @@ function openMenuSummary(key) {
 }
 
 function closeMenuSummary() {
+  hideSidebar();
   const overlay = document.getElementById('menuSummaryOverlay');
-  if (overlay) overlay.classList.remove('active');
+  // if (overlay) overlay.classList.remove('active');
+  if (overlay) {
+     overlay.classList.remove('active');
+  }
+  showSidebar();
 }
-
 if ('scrollRestoration' in history) {
   history.scrollRestoration = 'manual';
 }
@@ -980,3 +984,45 @@ renderAlbumList(e.target.value);
 loadAlbumFromCloud();
 loadSavedSetsFromCloud(true);
 
+
+// -=-=--=-=-=-=-==---=--==--=-=-=--=-=-=-=--=-=-=---=-=-=-
+// SPLASH BANNER
+// -=-=-=-=-=--=--=-=-=-=-=-=-=-=-=-==-==-==-=----=-=-=-=-=
+
+window.addEventListener("DOMContentLoaded", () => {
+  const splash = document.getElementById("splashBanner");
+  if (!splash) return;
+
+  // Rămâne afișat 2 secunde (2000 ms), apoi dispare lin
+  setTimeout(() => {
+    splash.classList.add("hide");
+
+    // Opțional: îl eliminăm complet din DOM după ce s-a terminat tranziția de fade-out (0.5s)
+    setTimeout(() => {
+      splash.remove();
+    }, 500);
+  }, 2000);
+});
+
+(function () {
+  const splash = document.getElementById("splashBanner");
+  if (!splash) return;
+
+  // Verificăm dacă utilizatorul a intrat deja în această sesiune
+  if (sessionStorage.getItem("splashShown") === "true") {
+    // Dacă a dat doar refresh, îl scoatem instant fără să mai aștepte 2s
+    splash.remove();
+    return;
+  }
+
+  // Marcăm că a fost afișat la intrarea principală
+  sessionStorage.setItem("splashShown", "true");
+
+  // Îl ținem exact 2 secunde (2000ms), apoi intrăm în site
+  setTimeout(() => {
+    splash.classList.add("hide");
+    setTimeout(() => {
+      splash.remove();
+    }, 450);
+  }, 2000);
+})();
