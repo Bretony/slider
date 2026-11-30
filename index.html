@@ -110,58 +110,50 @@
 
       <!-- Conținutul cu flux flex real de sus în jos -->
      <!-- Conținutul cu flux flex real de sus în jos -->
-                <div class="trapez-content" id="trapezContent">
-          <h3 class="album-title">Album Cloud</h3>
+     <div class="trapez-content" id="trapezContent">
+  <h3 class="album-title">Album Cloud</h3>
 
-          <button type="button" class="trapez-btn" id="pasteClipboardBtn" style="margin-bottom: 6px;">
-                  📋 Lipește din Clipboard
-          </button>
+  <!-- RÂNDUL 1 în Landscape: toate cele 3 pe un singur rând -->
+  <div class="trapez-row-1">
+    <!-- 1. Lipește -->
+    <button type="button" class="trapez-btn" id="pasteClipboardBtn">
+      📋 Lipește din Clipboard
+    </button>
 
-          <!-- Zona de salvare rapidă (apare când ai pus o poză pe item6) -->
-          <div class="upload-box" id="uploadBox" style="display: none;">
-            <input
-              type="text"
-              id="photoTitleInput"
-              class="trapez-input"
-              placeholder="Scrie numele pozei..."
-              maxlength="40"
-            />
-            <button type="button" class="trapez-btn" id="saveToCloudBtn">
-              Salvează în Cloud
-            </button>
-          </div>
+    <!-- 2. Selectează 5 poze + Triunghiul -->
+    <div class="split-set-btn">
+      <button type="button" class="trapez-btn" id="applySetBtn" disabled style="opacity: 0.6;">
+        Selectează 5 poze (0/5)
+      </button>
+      <div class="select-arrow-wrap trapez-btn">
+        <span class="arrow-char"></span>
+        <select id="savedSetsSelect">
+          <option value="">📂 Seturi anterioare (0)...</option>
+        </select>
+      </div>
+    </div>
 
-          <!-- Selector de prezentare: Exact 5 poze -->
-          <div class="set-controls" style="display: flex; flex-direction: column; gap: 6px; margin-bottom: 8px;">
-            <button
-              type="button"
-              class="trapez-btn"
-              id="applySetBtn"
-              disabled
-              style="opacity: 0.6;"
-            >
-              Selectează 5 poze (0/5)
-            </button>
+    <!-- 3. Caută în rezervor (acum e al 3-lea element din rând!) -->
+    <input
+      type="search"
+      id="albumSearchInput"
+      class="trapez-input"
+      placeholder="🔍 Caută..."
+    />
+  </div>
 
-            <!-- Dropdown cu seturile salvate anterior (Rezervorul de seturi) -->
-            <select id="savedSetsSelect" class="trapez-input" style="cursor: pointer;">
-              <option value="">📂 Seturi anterioare (0)...</option>
-            </select>
-          </div>
+  <!-- Zona de salvare rapidă (apare când pui o poză pe item6) -->
+  <div class="upload-box" id="uploadBox" style="display: none;">
+    <input type="text" id="photoTitleInput" class="trapez-input" placeholder="Scrie numele pozei..." maxlength="40" />
+    <button type="button" class="trapez-btn" id="saveToCloudBtn">Salvează în Cloud</button>
+  </div>
 
-          <!-- Căutare live în rezervorul de poze -->
-          <input
-            type="search"
-            id="albumSearchInput"
-            class="trapez-input"
-            placeholder="🔍 Caută în rezervor..."
-          />
+  <!-- RÂNDUL 2: Pozele din rezervor -->
+  <div class="album-list" id="albumList">
+    <p class="album-empty">Se încarcă albumul...</p>
+  </div>
+</div>
 
-          <!-- Rezervorul cu toate pozele sincronizate din Cloud -->
-          <div class="album-list" id="albumList">
-            <p class="album-empty">Se încarcă albumul...</p>
-          </div>
-        </div>
 
     </aside>
 </div>
