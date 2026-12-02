@@ -1,0 +1,528 @@
+/* ==========================================================================
+   ASISTENT.CSS — Bara de Prezentare (Teanc 5 Cărți) + Aparatul Foto
+   ========================================================================== */
+
+/* 1. BARA DE PREZENTARE (TEANCUL DE 5 CĂRȚI DE JOC ORIZONTAL) */
+/* ==========================================================================
+   1. BARA DE PREZENTARE (TEANCUL DE 5 CĂRȚI — HOVER PE PC / TAP PE MOBIL)
+   ========================================================================== */
+.active-deck-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  background: rgba(255, 140, 0, 0.22);
+  border: 2px solid darkorange;
+  border-radius: 10px;
+  padding: 8px 10px;
+  margin-bottom: 8px;
+  cursor: pointer;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+  transition: background 0.25s ease;
+}
+
+.active-deck-row.is-expanded {
+  background: rgba(255, 140, 0, 0.35);
+}
+
+.cards-stack {
+  position: relative;
+  height: 48px;
+  width: 140px;
+  flex-shrink: 0;
+  transition: width 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.deck-card {
+  position: absolute;
+  top: 0;
+  width: 56px;
+  height: 48px;
+  object-fit: cover;
+  border-radius: 6px;
+  border: 2px solid #ffffff;
+  box-shadow: 2px 0 6px rgba(0, 0, 0, 0.45);
+  transition: left 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* Stare strânsă (Desktop) */
+.deck-card:nth-child(1) { left: 0px;  z-index: 5; border-color: darkorange; }
+.deck-card:nth-child(2) { left: 18px; z-index: 4; }
+.deck-card:nth-child(3) { left: 36px; z-index: 3; }
+.deck-card:nth-child(4) { left: 54px; z-index: 2; }
+.deck-card:nth-child(5) { left: 72px; z-index: 1; }
+
+/* DESKTOP (doar unde există mouse real -> hover: hover) */
+@media (hover: hover) {
+  .active-deck-row:hover {
+    background: rgba(255, 140, 0, 0.35);
+  }
+  .active-deck-row:hover .cards-stack {
+    width: 304px;
+  }
+  .active-deck-row:hover .deck-card:nth-child(1) { left: 0px !important; }
+  .active-deck-row:hover .deck-card:nth-child(2) { left: 62px !important; }
+  .active-deck-row:hover .deck-card:nth-child(3) { left: 124px !important; }
+  .active-deck-row:hover .deck-card:nth-child(4) { left: 186px !important; }
+  .active-deck-row:hover .deck-card:nth-child(5) { left: 248px !important; }
+}
+
+/* TELEFON & TABLETĂ (prin TAP pe .is-expanded -> 1 tap desface, al 2-lea tap strânge!) */
+.active-deck-row.is-expanded .cards-stack {
+  width: 304px;
+}
+.active-deck-row.is-expanded .deck-card:nth-child(1) { left: 0px !important; }
+.active-deck-row.is-expanded .deck-card:nth-child(2) { left: 62px !important; }
+.active-deck-row.is-expanded .deck-card:nth-child(3) { left: 124px !important; }
+.active-deck-row.is-expanded .deck-card:nth-child(4) { left: 186px !important; }
+.active-deck-row.is-expanded .deck-card:nth-child(5) { left: 248px !important; }
+
+.deck-info {
+  flex: 1;
+  min-width: 0;
+  text-align: right;
+  overflow: hidden;
+}
+
+.deck-badge {
+  display: inline-block;
+  background: darkorange;
+  color: #1e2711;
+  font-size: 10px;
+  font-weight: 800;
+  padding: 2px 6px;
+  border-radius: 4px;
+  text-transform: uppercase;
+  white-space: nowrap;
+  margin-bottom: 3px;
+}
+
+.deck-lead-title {
+  display: block;
+  font-size: 12px;
+  font-weight: 600;
+  color: #ffffff;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+
+/* 2. APARATUL FOTO ASISTENT (DESKTOP) */
+:root {
+  --cam-blue-light: #74b9ff;
+  --cam-blue-mid: #3498db;
+  --cam-blue-dark: dodgerblue;
+  --cam-line-color: darkorange;
+  --cam-frame-width: 16px;
+}
+
+.camera-box {
+  position: fixed;
+  left: 28px;
+  top: 54%;
+  width: 310px;
+  z-index: 900;
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transform: translateY(-50%) scale(0.75);
+  filter: blur(6px);
+  transition:
+    opacity 0.45s ease,
+    transform 0.45s cubic-bezier(0.22, 1, 0.36, 1),
+    filter 0.45s ease,
+    visibility 0.45s ease;
+}
+
+.camera-box.is-visible {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+  transform: translateY(-50%) scale(1);
+  filter: blur(0);
+}
+
+.camera-body-svg {
+  position: absolute;
+  top: -30px;
+  left: 0;
+  width: 100%;
+  height: calc(100% + 30px);
+  z-index: 0;
+  pointer-events: none;
+}
+
+.lens-outer-halo {
+  position: absolute;
+  top: -32px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: calc(58px + var(--cam-frame-width) * 2);
+  height: calc(58px + var(--cam-frame-width) * 2);
+  border-radius: 50%;
+  background: var(--cam-blue-light);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 2;
+  box-sizing: border-box;
+}
+
+.lens-outer-halo::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  border: 2px solid var(--cam-line-color);
+  clip-path: inset(51px 0 0 0);
+  pointer-events: none;
+}
+
+.lens-ring {
+  width: 58px;
+  height: 58px;
+  border-radius: 50%;
+  background: var(--cam-blue-mid);
+  border: 2px solid var(--cam-line-color);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+}
+
+.lens-radio {
+  appearance: none;
+  -webkit-appearance: none;
+  width: 42px;
+  height: 42px;
+  border: 2px solid var(--cam-line-color);
+  border-radius: 50%;
+  background: #ffffff;
+  cursor: pointer;
+  display: grid;
+  place-content: center;
+  margin: 0;
+}
+
+.lens-radio::before {
+  content: "";
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: var(--cam-blue-dark);
+  border: 2px solid var(--cam-line-color);
+  box-sizing: border-box;
+  transform: scale(0);
+  transition: transform 0.15s ease;
+}
+
+.lens-radio:checked::before {
+  transform: scale(1);
+}
+
+.camera-box .card {
+  position: relative;
+  background: transparent;
+  padding: var(--cam-frame-width);
+  box-sizing: border-box;
+  z-index: 1;
+}
+
+.camera-box .card-inner {
+  background: var(--cam-blue-dark);
+  border-radius: 12px;
+  padding: 54px 16px 20px 16px;
+  box-sizing: border-box;
+  text-align: center;
+  color: #ffffff;
+}
+
+.camera-box .prompt-text {
+  margin: 0 0 16px 0;
+  font-size: 15px;
+  font-weight: 600;
+  letter-spacing: 0.3px;
+}
+
+.camera-box .radio-group {
+  display: flex;
+  justify-content: center;
+  gap: 26px;
+}
+
+.camera-box .custom-radio {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  cursor: pointer;
+  font-size: 15px;
+  font-weight: 700;
+  user-select: none;
+}
+
+.camera-box .custom-radio input[type="radio"] {
+  display: none;
+}
+
+.camera-box .radio-dot {
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: #ffffff;
+  border: 2px solid var(--cam-line-color);
+  display: grid;
+  place-content: center;
+  transition: transform 0.15s ease;
+}
+
+.camera-box .radio-dot::after {
+  content: "";
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--cam-line-color);
+  transform: scale(0);
+  transition: transform 0.15s ease;
+}
+
+.camera-box .custom-radio input[type="radio"]:checked + .radio-dot::after {
+  transform: scale(1);
+}
+
+.camera-box .menu-hint {
+  margin-top: 14px;
+  padding-top: 10px;
+  border-top: 1px solid rgba(255, 140, 0, 0.55);
+}
+
+.camera-box .menu-link-btn {
+  background: transparent;
+  border: none;
+  color: #ffffff;
+  font-family: inherit;
+  font-size: 13px;
+  cursor: pointer;
+  padding: 4px 10px;
+  border-radius: 6px;
+  text-decoration: underline;
+  text-decoration-color: darkorange;
+  text-underline-offset: 4px;
+}
+
+/* 3. MOBIL PORTRAIT */
+    /* 3. MOBIL PORTRAIT: Un singur corp curat (iconiță -> extensie spre dreapta) */
+@media (max-width: 950px) and (orientation: portrait) {
+
+  /* Ascundem SVG-ul cu cocoașă de desktop ca să nu dubleze corpul pe mobil */
+  .camera-box .camera-body-svg,
+  .camera-box .lens-outer-halo::before {
+    display: none !important;
+  }
+
+  /* Corpul unic al aparatului (strâns în iconiță 58x48px jos-stânga) */
+  .camera-box {
+    left: 14px !important;
+    top: auto !important;
+    bottom: 140px !important;
+    width: 58px !important;
+    height: 48px !important;
+    min-height: 0 !important;
+    background: #74b9ff !important;
+    border: 2px solid darkorange !important;
+    border-radius: 14px !important;
+    overflow: hidden !important;
+    opacity: 0.95 !important;
+    visibility: visible !important;
+    pointer-events: auto !important;
+    filter: none !important;
+    transform: none !important;
+    box-shadow: 0 6px 16px rgba(0, 0, 0, 0.35) !important;
+    cursor: pointer;
+    transition:
+      width 0.4s cubic-bezier(0.22, 1, 0.36, 1),
+      height 0.4s cubic-bezier(0.22, 1, 0.36, 1) !important;
+  }
+
+  .camera-box .card {
+    padding: 5px !important;
+    height: 100% !important;
+    width: 100% !important;
+  }
+
+  .camera-box .card-inner {
+    height: 100% !important;
+    width: 100% !important;
+    padding: 0 !important;
+    border-radius: 9px !important;
+    background: dodgerblue !important;
+  }
+
+  /* Lentila centrată în iconița de 58x48px */
+  .camera-box .lens-outer-halo {
+    top: 50% !important;
+    left: 27px !important;
+    width: 36px !important;
+    height: 36px !important;
+    transform: translate(-50%, -50%) !important;
+    background: #74b9ff !important;
+    border: 2px solid darkorange !important;
+    transition: left 0.4s cubic-bezier(0.22, 1, 0.36, 1) !important;
+  }
+
+  .camera-box .lens-ring {
+    width: 28px !important;
+    height: 28px !important;
+  }
+
+  .camera-box .lens-radio {
+    width: 20px !important;
+    height: 20px !important;
+  }
+
+  .camera-box .lens-radio::before {
+    width: 10px !important;
+    height: 10px !important;
+  }
+
+  /* Ascundem textul și butoanele cât timp e iconiță */
+  .camera-box .card-inner > * {
+    opacity: 0 !important;
+    pointer-events: none !important;
+    transition: opacity 0.15s ease !important;
+  }
+
+  /* STAREA DESCHISĂ (.is-visible): Se lungește lin spre dreapta! */
+  .camera-box.is-visible {
+    width: calc(100vw - 94px) !important;
+    max-width: 290px !important;
+    height: 126px !important;
+    opacity: 1 !important;
+    cursor: default !important;
+  }
+
+  .camera-box.is-visible .lens-outer-halo {
+    left: 32px !important;
+  }
+
+  .camera-box.is-visible .card-inner {
+    padding: 10px 12px 10px 64px !important;
+    text-align: left !important;
+  }
+
+  .camera-box.is-visible .card-inner > * {
+    opacity: 1 !important;
+    pointer-events: auto !important;
+    transition: opacity 0.25s ease 0.15s !important;
+  }
+
+  .camera-box.is-visible .prompt-text {
+    font-size: 13px !important;
+    margin: 0 0 8px 0 !important;
+  }
+
+  .camera-box.is-visible .radio-group {
+    justify-content: flex-start !important;
+    gap: 18px !important;
+  }
+
+  .camera-box.is-visible .custom-radio {
+    font-size: 13.5px !important;
+  }
+
+  .camera-box.is-visible .menu-hint {
+    margin-top: 6px !important;
+    padding-top: 5px !important;
+    text-align: left !important;
+  }
+
+  .camera-box.is-visible .menu-link-btn {
+    padding: 2px 0 !important;
+    font-size: 11.5px !important;
+  }
+    /* Teanc mai compact pe Portrait (104px) ca eticheta portocalie să încapă întreagă */
+  .cards-stack {
+    width: 104px !important;
+  }
+  .deck-card {
+    width: 48px !important;
+    height: 44px !important;
+  }
+  .deck-card:nth-child(2) { left: 13px; }
+  .deck-card:nth-child(3) { left: 26px; }
+  .deck-card:nth-child(4) { left: 39px; }
+  .deck-card:nth-child(5) { left: 52px; }
+
+  .active-deck-row.is-expanded .cards-stack {
+    width: 100% !important;
+    overflow-x: auto !important;
+  }
+
+  .active-deck-row.is-expanded .deck-info {
+    display: none !important;
+  }
+
+}
+
+
+/* 4. MOBIL LANDSCAPE (cu mini-navbar vertical 22vw în stânga) */
+/* 4. MOBIL LANDSCAPE: sus, exact între mini-navbar (22vw) și avatarul item6 */
+@media (max-height: 500px) and (orientation: landscape) and (pointer: coarse) {
+  .camera-box {
+    left: calc(22vw + 8px);
+    top: 36px; /* Aliniat cu nivelul lui item6 (top: 35px), cu loc pentru lentilă sus */
+    bottom: auto;
+    width: 205px;
+    transform: scale(0.72);
+    transform-origin: top left;
+  }
+
+  .camera-box.is-visible {
+    transform: scale(0.92); /* Dimensiune elegantă ca să nu atingă item6 în dreapta */
+  }
+
+  .camera-box .card-inner {
+    padding: 42px 8px 10px 8px;
+  }
+
+    .camera-box .prompt-text {
+    font-size: 12px;
+    margin: 4px 0 4px 0; /* 2px sus (coboară conținutul), 0 dreapta, 6px jos, 0 stânga */
+  }
+
+
+  .camera-box .radio-group {
+    gap: 14px;
+  }
+
+  .camera-box .custom-radio {
+    font-size: 12.5px;
+  }
+
+  .camera-box .menu-hint {
+    margin-top: 8px;
+    padding-top: 6px;
+  }
+
+  .camera-box .menu-link-btn {
+    font-size: 11px;
+    padding: 2px 4px;
+  }
+
+  /* ==========================================================================
+   FIX CERC PERFECT PENTRU BUTONUL ✕ DIN REZUMATELE MENIULUI (INFO / PRODUCTS)
+   ========================================================================== */
+.menu-summary-close {
+  flex-shrink: 0 !important;
+  width: 30px !important;
+  height: 30px !important;
+  min-width: 30px !important;
+  min-height: 30px !important;
+  aspect-ratio: 1 / 1 !important;
+  padding: 0 !important;
+  line-height: 1 !important;
+}
+
+}
+

@@ -1,27 +1,26 @@
 <!doctype html>
-<html lang="en">
+<html lang="ro">
   <head>
     <meta charset="UTF-8" />
-    <link rel="manifest" href="manifest.json">
-    <link rel="apple-touch-icon" href="icon-512.png">
-    <meta name="theme-color" content="#111111">
+    <link rel="manifest" href="manifest.json" />
+    <link rel="apple-touch-icon" href="icon-512.png" />
+    <meta name="theme-color" content="#111111" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>BLUR</title>
-  
     <link rel="stylesheet" href="style.css" />
+    <link rel="stylesheet" href="asistent.css" />
   </head>
 
   <body>
     <!-- Splash Screen / Pop-up Banner 2 secunde -->
-<div id="splashBanner" class="splash-banner">
-  <img src="sigla_banner.png" alt="Sigla Aplicației" class="splash-logo" />
-</div>
+    <div id="splashBanner" class="splash-banner">
+      <img src="sigla_banner.png" alt="Sigla Aplicației" class="splash-logo" />
+    </div>
 
     <!-- 1. Checkbox-ul invizibil care ține minte starea de click pe Login -->
     <input type="checkbox" id="login-toggle" />
 
     <!-- 2. Meniul lateral (Sidebar) -->
-       <!-- 2. Meniul lateral (Sidebar) -->
     <ul class="sidebar">
       <li class="close-button" onclick="hideSidebar()">
         <a href="javascript:void(0)">
@@ -53,7 +52,6 @@
         <div class="menu-summary-body" id="menuSummaryBody"></div>
       </div>
     </div>
-
 
     <!-- 3. Bara principală de navigare -->
     <div class="navbar-wrapper">
@@ -88,80 +86,124 @@
       <div class="item3">poza_3</div>
       <div class="item4">poza_4</div>
       <div class="item5">poza_5</div>
-         <!-- Zona de Drop (Desktop/Extern) & Tap (Mobil) -->
+
+      <!-- Zona de Drop (Desktop/Extern) & Tap (Mobil) -->
       <div class="item6" id="dropZoneItem6" title="Trage o poză aici (PC / site extern) sau apasă pe mobil">
         <span class="drop-status" id="dropStatus"></span>
       </div>
       <input type="file" id="mobileFileInput" accept="image/*" hidden />
-      
 
-    <!-- 4.5. Panoul lateral Trapez Glisant (integrat la 650px înălțime) -->
-    <aside class="trapez-drawer" id="trapezDrawer">
-      <div class="trapez-head"></div>
-      <div class="trapez-body-ext"></div>
+      <!-- 4.5. Panoul lateral Trapez Glisant -->
+      <aside class="trapez-drawer" id="trapezDrawer">
+        <div class="trapez-head"></div>
+        <div class="trapez-body-ext"></div>
 
-      <!-- Banda de 13px pe stânga cu box-shadow și pauză de 20px la mijloc -->
-      <div class="left-band-top"></div>
-      <div class="left-band-bottom"></div>
+        <!-- Banda de 13px pe stânga -->
+        <div class="left-band-top"></div>
+        <div class="left-band-bottom"></div>
 
-      <!-- Butonul de acces-comandă (2 liniuțe verticale) -->
-      <button
-        type="button"
-        class="resize-handle"
-        id="resizeHandle"
-        title="Click sau trage spre stânga"
-        aria-label="Deschide sau redimensionează panoul"
-      ></button>
+        <!-- Butonul de acces-comandă -->
+        <button
+          type="button"
+          class="resize-handle"
+          id="resizeHandle"
+          title="Click sau trage spre stânga"
+          aria-label="Deschide sau redimensionează panoul"
+        ></button>
 
-      <!-- Conținutul cu flux flex real de sus în jos -->
-     <!-- Conținutul cu flux flex real de sus în jos -->
-     <div class="trapez-content" id="trapezContent">
-  <h3 class="album-title">Album Cloud</h3>
+        <!-- Conținutul panoului (FĂRĂ butonul Lipește din Clipboard) -->
+        <div class="trapez-content" id="trapezContent">
+          <h3 class="album-title">Album Cloud</h3>
 
-  <!-- RÂNDUL 1 în Landscape: toate cele 3 pe un singur rând -->
-  <div class="trapez-row-1">
-    <!-- 1. Lipește -->
-    <button type="button" class="trapez-btn" id="pasteClipboardBtn">
-      📋 Lipește din Clipboard
-    </button>
+          <!-- RÂNDUL 1: Selectează 5 poze + Caută -->
+          <div class="trapez-row-1">
+            <div class="split-set-btn">
+              <button type="button" class="trapez-btn" id="applySetBtn" disabled style="opacity: 0.6;">
+                Selectează 5 poze (0/5)
+              </button>
+              <div class="select-arrow-wrap trapez-btn">
+                <span class="arrow-char"></span>
+                <select id="savedSetsSelect">
+                  <option value="">📂 Seturi anterioare (0)...</option>
+                </select>
+              </div>
+            </div>
 
-    <!-- 2. Selectează 5 poze + Triunghiul -->
-    <div class="split-set-btn">
-      <button type="button" class="trapez-btn" id="applySetBtn" disabled style="opacity: 0.6;">
-        Selectează 5 poze (0/5)
-      </button>
-      <div class="select-arrow-wrap trapez-btn">
-        <span class="arrow-char"></span>
-        <select id="savedSetsSelect">
-          <option value="">📂 Seturi anterioare (0)...</option>
-        </select>
-      </div>
+            <input
+              type="search"
+              id="albumSearchInput"
+              class="trapez-input"
+              placeholder="🔍 Caută..."
+            />
+          </div>
+
+          <!-- Zona de salvare rapidă -->
+          <div class="upload-box" id="uploadBox" style="display: none;">
+            <input type="text" id="photoTitleInput" class="trapez-input" placeholder="Scrie numele pozei..." maxlength="40" />
+            <button type="button" class="trapez-btn" id="saveToCloudBtn">Salvează în Cloud</button>
+          </div>
+
+          <!-- RÂNDUL 2: Bara de prezentare (teancul de 5 cărți) + Pozele din rezervor -->
+          <div class="album-list" id="albumList">
+            <p class="album-empty">Se încarcă albumul...</p>
+          </div>
+        </div>
+      </aside>
     </div>
 
-    <!-- 3. Caută în rezervor (acum e al 3-lea element din rând!) -->
-    <input
-      type="search"
-      id="albumSearchInput"
-      class="trapez-input"
-      placeholder="🔍 Caută..."
-    />
-  </div>
+    <!-- 4.8. CARDUL APARAT FOTO (Asistent contextual în stânga) -->
+    <div class="camera-box" id="cameraBox">
+      <svg class="camera-body-svg" viewBox="0 0 340 240" preserveAspectRatio="none">
+        <path d="M 23,31 
+                 L 95,31 
+                 C 133,31 137,0 170,0
+                 C 203,2 207,31 245,31 
+                 L 317,31 
+                 A 22,22 0 0 1 339,53 
+                 L 339,217 
+                 A 22,22 0 0 1 317,239 
+                 L 23,239 
+                 A 22,22 0 0 1 1,217 
+                 L 1,53 
+                 A 22,22 0 0 1 23,31 Z"
+              fill="#74b9ff"
+              stroke="darkorange"
+              stroke-width="2"
+              vector-effect="non-scaling-stroke" />
+      </svg>
 
-  <!-- Zona de salvare rapidă (apare când pui o poză pe item6) -->
-  <div class="upload-box" id="uploadBox" style="display: none;">
-    <input type="text" id="photoTitleInput" class="trapez-input" placeholder="Scrie numele pozei..." maxlength="40" />
-    <button type="button" class="trapez-btn" id="saveToCloudBtn">Salvează în Cloud</button>
-  </div>
+      <div class="lens-outer-halo">
+        <div class="lens-ring">
+          <input type="radio" class="lens-radio" id="lens" title="Obiectiv">
+        </div>
+      </div>
 
-  <!-- RÂNDUL 2: Pozele din rezervor -->
-  <div class="album-list" id="albumList">
-    <p class="album-empty">Se încarcă albumul...</p>
-  </div>
-</div>
+      <div class="card">
+        <div class="card-inner">
+          <p class="prompt-text">- Doriți deschidere panou?</p>
 
+          <div class="radio-group">
+            <label class="custom-radio">
+              <input type="radio" name="panelChoice" value="da" id="radioDa">
+              <span class="radio-dot"></span>
+              <span>DA</span>
+            </label>
 
-    </aside>
-</div>
+            <label class="custom-radio">
+              <input type="radio" name="panelChoice" value="nu" id="radioNu">
+              <span class="radio-dot"></span>
+              <span>NU</span>
+            </label>
+          </div>
+
+          <div class="menu-hint">
+            <button type="button" id="openMenuBtn" class="menu-link-btn">
+              sau doriți să accesați meniul?
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
 
     <!-- 5. Footer curat -->
     <div class="footer-wrapper">
@@ -172,10 +214,9 @@
 
     <script src="script.js"></script>
     <script>
-  if ('serviceWorker' in navigator) {
-    navigator.serviceWorker.register('sw.js');
-  }
-</script>
-
+      if ('serviceWorker' in navigator) {
+        navigator.serviceWorker.register('sw.js');
+      }
+    </script>
   </body>
 </html>
