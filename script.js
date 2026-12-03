@@ -991,39 +991,213 @@ cameraBox.addEventListener("click", (e) => {
 // QR Code
 // =-=-=-=-=--==-=-=-=-=-==-=-=-=-=-==--=-=---=-=-=-=-=-=-=-=-=-=-=-=-
 
-function initAppQRCode() {
-  const qrContainer = document.getElementById("qrcode");
-  const qrBannerZone = document.getElementById("qrBannerZone");
-  const qrCard = document.getElementById("qrCard");
+// =-==-=-===--=-=-=-=--===--=-=-=-=-=-=-=-=-=--=-==-=-==-==-=-=--=
+// QR Code (100% autonom, fără biblioteci externe)
+// =-=-=-=-=--==-=-=-=-=-==-=-=-=-=-==--=-=---=-=-=-=-=-=-=-=-=-=-=-=-
 
-  if (qrContainer && typeof QRCode !== "undefined") {
-    qrContainer.innerHTML = ""; // Previne dublarea codului
-    new QRCode(qrContainer, {
-      text: window.location.href, // Link-ul aplicației
-      width: 256,                 // Rezoluție mare pentru claritate la zoom
-      height: 256,
-      colorDark: "#0d47a1",
-      colorLight: "#ffffff",
-      correctLevel: QRCode.CorrectLevel.H // ESENȚIAL pentru sigla din mijloc!
-    });
+// =-==-=-===--=-=-=-=--===--=-=-=-=-=-=-=-=-=--=-==-=-==-==-=-=--=
+// QR Code 100% LOCAL (SVG autonom - fără servere externe)
+// =-=-=-=-=--==-=-=-=-=-==-=-=-=-=-==--=-=---=-=-=-=-=-=-=-=-=-=-=-=-
+// =-==-=-===--=-=-=-=--===--=-=-=-=-=-=-=-=-=--=-==-=-==-==-=-=--=
+// QR Code 100% LOCAL & SCANABIL (SVG autonom cu Reed-Solomon)
+// =-=-=-=-=--==-=-=-=-=-==-=-=-=-=-==--=-=---=-=-=-=-=-=-=-=-=-=-=-=-
+(function () {
+  function generateScanableQR(text) {
+    // Folosim new Array pentru a evita orice trunchiere de sintaxă
+    const bytes = new TextEncoder().encode(text);
+    // Capacități ECC-H (versiunile 1..6)
+    const caps = new Array(0, 7, 14, 24, 34, 44, 58);
+    const ecLen = new Array(0, 17, 28, 44, 64, 88, 112);
+    const totalData = new Array(0, 9, 16, 26, 36, 46, 60);
+
+    let ver = 1;
+    while (ver <= 6 && bytes.length > caps[ver]) ver++;
+    if (ver > 6) ver = 6;
+
+    // 1. Construim biții de date (Mode 0100 = Byte)
+    const bits = new Array(0, 1, 0, 0);
+    for (let i = 7; i >= 0; i--) bits.push((bytes.length >> i) & 1);
+    for (let b = 0; b < bytes.length; b++) {
+      for (let i = 7; i >= 0; i--) bits.push((bytes[b] >> i) & 1);
+    }
+    for (let i = 0; i < 4 && bits.length < totalData[ver] * 8; i++) bits.push(0);
+    while (bits.length % 8 !== 0) bits.push(0);
+
+    const dataCodewords = new Array();
+    for (let i = 0; i < bits.length; i += 8) {
+      let val = 0;
+      for (let j = 0; j < 8; j++) val = (val << 1) | bits[i + j];
+      dataCodewords.push(val);
+    }
+    let pad = 0xec;
+    while (dataCodewords.length < totalData[ver]) {
+      dataCodewords.push(pad);
+      pad = pad === 0xec ? 0x11 : 0xec;
+    }
+
+    // 2. Calculăm Reed-Solomon Error Correction (GF 256)
+    function gfMul(x, y) {
+      let r = 0;
+      while (y > 0) {
+        if (y & 1) r ^= x;
+        x = (x << 1) ^ (x & 0x80 ? 0x11d : 0);
+        y >>= 1;
+      }
+      return r;
+    }
+
+    const nEc = ecLen[ver];
+    let poly = new Array(1);
+    let root = 1;
+    for (let i = 0; i < nEc; i++) {
+      const next = new Array(poly.length + 1).fill(0);
+      for (let j = 0; j < poly.length; j++) {
+        next[j] ^= poly[j];
+        next[j + 1] ^= gfMul(poly[j], root);
+      }
+      poly = next;
+      root = gfMul(root, 2);
+    }
+
+    const rem = new Array(nEc).fill(0);
+    for (let i = 0; i < dataCodewords.length; i++) {
+      const factor = dataCodewords[i] ^ rem[0];
+      rem.shift();
+      rem.push(0);
+      for (let j = 0; j < nEc; j++) {
+        rem[j] ^= gfMul(poly[j + 1], factor);
+      }
+    }
+
+    const allCodewords = dataCodewords.concat(rem);
+    const allBits = new Array();
+    for (let i = 0; i < allCodewords.length; i++) {
+      for (let b = 7; b >= 0; b--) allBits.push((allCodewords[i] >> b) & 1);
+    }
+
+    // 3. Desenăm matricea QR
+    const size = ver * 4 + 17;
+    const mod = new Array(size);
+    const func = new Array(size);
+    for (let r = 0; r < size; r++) {
+      mod[r] = new Array(size).fill(false);
+      func[r] = new Array(size).fill(false);
+    }
+
+    function setF(r, c, v) {
+      if (r >= 0 && r < size && c >= 0 && c < size) {
+        mod[r][c] = v;
+        func[r][c] = true;
+      }
+    }
+
+    function finder(r, c) {
+      for (let dr = -1; dr <= 7; dr++) {
+        for (let dc = -1; dc <= 7; dc++) {
+          const on = dr >= 0 && dr <= 6 && dc >= 0 && dc <= 6 &&
+            (dr === 0 || dr === 6 || dc === 0 || dc === 6 || (dr >= 2 && dr <= 4 && dc >= 2 && dc <= 4));
+          setF(r + dr, c + dc, on);
+        }
+      }
+    }
+    finder(0, 0);
+    finder(0, size - 7);
+    finder(size - 7, 0);
+
+    for (let i = 8; i < size - 8; i++) {
+      setF(6, i, i % 2 === 0);
+      setF(i, 6, i % 2 === 0);
+    }
+
+    if (ver >= 2) {
+      const p = size - 7;
+      for (let dr = -2; dr <= 2; dr++) {
+        for (let dc = -2; dc <= 2; dc++) {
+          setF(p + dr, p + dc, Math.abs(dr) === 2 || Math.abs(dc) === 2 || (dr === 0 && dc === 0));
+        }
+      }
+    }
+
+    for (let i = 0; i < 9; i++) {
+      if (!func[8][i]) setF(8, i, false);
+      if (!func[i][8]) setF(i, 8, false);
+    }
+    for (let i = 0; i < 8; i++) {
+      setF(8, size - 1 - i, false);
+      setF(size - 1 - i, 8, false);
+    }
+    setF(size - 8, 8, true);
+
+    // Plasăm biții în zig-zag cu Mask 0: (r + c) % 2 === 0
+    let idx = 0;
+    let up = true;
+    for (let right = size - 1; right >= 1; right -= 2) {
+      if (right === 6) right = 5;
+      for (let v = 0; v < size; v++) {
+        const r = up ? size - 1 - v : v;
+        for (let j = 0; j < 2; j++) {
+          const c = right - j;
+          if (!func[r][c]) {
+            const bit = idx < allBits.length ? allBits[idx++] : 0;
+            mod[r][c] = (bit ^ ((r + c) % 2 === 0 ? 1 : 0)) === 1;
+          }
+        }
+      }
+      up = !up;
+    }
+
+    // Format info pentru ECC-H + Mask 0 (001011010001001)
+    const fmt = new Array(0, 0, 1, 0, 1, 1, 0, 1, 0, 0, 0, 1, 0, 0, 1);
+    for (let i = 0; i < 6; i++) mod[8][i] = fmt[i] === 1;
+    mod[8][7] = fmt[6] === 1;
+    mod[8][8] = fmt[7] === 1;
+    mod[7][8] = fmt[8] === 1;
+    for (let i = 9; i < 15; i++) mod[14 - i][8] = fmt[i] === 1;
+    for (let i = 0; i < 8; i++) mod[size - 1 - i][8] = fmt[i] === 1;
+    for (let i = 8; i < 15; i++) mod[8][size - 15 + i] = fmt[i] === 1;
+
+    return mod;
   }
 
-  // Click pe card pentru a mări / micșora codul QR
-  if (qrBannerZone && qrCard) {
-    qrCard.addEventListener("click", (e) => {
-      e.stopPropagation();
-      qrBannerZone.classList.toggle("is-zoomed");
-    });
+  function renderLocalQR() {
+    const qrContainer = document.getElementById("qrcode");
+    const qrBannerZone = document.getElementById("qrBannerZone");
+    const qrCard = document.getElementById("qrCard");
 
-    // Click pe fundalul întunecat închide modul mărit
-    qrBannerZone.addEventListener("click", () => {
-      qrBannerZone.classList.remove("is-zoomed");
-    });
+    if (qrContainer) {
+      const url = window.location.protocol.startsWith("http")
+        ? window.location.href
+        : "https://vercel.app";
+
+      const matrix = generateScanableQR(url);
+      const n = matrix.length;
+      let rects = "";
+      for (let r = 0; r < n; r++) {
+        for (let c = 0; c < n; c++) {
+          if (matrix[r][c]) {
+            rects += `<rect x="${c}" y="${r}" width="1" height="1" fill="#0d47a1"/>`;
+          }
+        }
+      }
+      qrContainer.innerHTML = `<svg viewBox="0 0 ${n} ${n}" width="100%" height="100%" shape-rendering="crispEdges" style="display:block;background:#ffffff">${rects}</svg>`;
+    }
+
+    if (qrBannerZone && qrCard) {
+      qrCard.addEventListener("click", (e) => {
+        e.stopPropagation();
+        qrBannerZone.classList.toggle("is-zoomed");
+      });
+      qrBannerZone.addEventListener("click", () => {
+        qrBannerZone.classList.remove("is-zoomed");
+      });
+    }
   }
-}
 
-if (document.readyState === "loading") {
-  document.addEventListener("DOMContentLoaded", initAppQRCode);
-} else {
-  initAppQRCode();
-}
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", renderLocalQR);
+  } else {
+    renderLocalQR();
+  }
+})();
+
+
