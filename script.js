@@ -987,12 +987,17 @@ cameraBox.addEventListener("click", (e) => {
 // =-=-=-=-=--==-=-=-=-=-==-=-=-=-=-==--=-=---=-=-=-=-=-=-=-=-=-=-=-=-
 
 
-document.addEventListener("DOMContentLoaded", () => {
+// =-==-=-===--=-=-=-=--===--=-=-=-=-=-=-=-=-=--=-==-=-==-==-=-=--=
+// QR Code
+// =-=-=-=-=--==-=-=-=-=-==-=-=-=-=-==--=-=---=-=-=-=-=-=-=-=-=-=-=-=-
+
+function initAppQRCode() {
   const qrContainer = document.getElementById("qrcode");
   const qrBannerZone = document.getElementById("qrBannerZone");
   const qrCard = document.getElementById("qrCard");
 
   if (qrContainer && typeof QRCode !== "undefined") {
+    qrContainer.innerHTML = ""; // Previne dublarea codului
     new QRCode(qrContainer, {
       text: window.location.href, // Link-ul aplicației
       width: 256,                 // Rezoluție mare pentru claritate la zoom
@@ -1015,4 +1020,10 @@ document.addEventListener("DOMContentLoaded", () => {
       qrBannerZone.classList.remove("is-zoomed");
     });
   }
-});
+}
+
+if (document.readyState === "loading") {
+  document.addEventListener("DOMContentLoaded", initAppQRCode);
+} else {
+  initAppQRCode();
+}
