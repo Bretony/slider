@@ -1200,4 +1200,65 @@ cameraBox.addEventListener("click", (e) => {
   }
 })();
 
+// =-==-=-===--=-=-=-=--===--=-=-=-=-=-=-=-=-=--=-==-=-==-==-=-=--=
+// INVITAȚIE DE INSTALARE PE MOBIL (PWA)
+// =-=-=-=-=--==-=-=-=-=-==-=-=-=-=-==--=-=---=-=-=-=-=-=-=-=-=-=-=-=-
+(function () {
+  let deferredPrompt = null;
+  const banner = document.getElementById("pwaInstallBanner");
+  const installBtn = document.getElementById("pwaInstallBtn");
+  const dismissBtn = document.getElementById("pwaDismissBtn");
+  const descText = document.getElementById("pwaInstallDesc");
+
+  // Verificăm dacă aplicația este deja instalată (rulează în modul standalone)
+  const isStandalone = window.matchMedia("(display-mode: standalone)").matches || window.navigator.standalone === true;
+  if (isStandalone || !banner) return;
+
+  // 1. Pentru Android / Chrome / Edge
+  window.addEventListener("beforeinstallprompt", (e) => {
+    e.preventDefault();
+    deferredPrompt = e;
+    // Afișăm invitația după 1.5 secunde (după ce dispare splash screen-ul)
+    setTimeout(() => {
+      banner.classList.add("show");
+    }, 1500);
+  });
+
+  if (installBtn) {
+    installBtn.addEventListener("click", async () => {
+      if (!deferredPrompt) return;
+      deferredPrompt.prompt();
+      const choice = await deferredPrompt.userChoice;
+      if (choice.outcome === "accepted") {
+        banner.classList.remove("show");
+      }
+      deferredPrompt = null;
+    });
+  }
+
+  // 2. Pentru iPhone / iPad (iOS Safari)
+  const isIOS = /iphone|ipad|ipod/i.test(window.navigator.userAgent);
+  if (isIOS && descText && installBtn) {
+    descText.textContent = "Apasă pe Share (↑) și apoi «Adaugă pe ecranul principal»";
+    installBtn.style.display = "none";
+    setTimeout(() => {
+      banner.classList.add("show");
+    }, 2000);
+  }
+
+  // Buton de închidere (✕)
+  if (dismissBtn) {
+    dismissBtn.addEventListener("click", () => {
+      banner.classList.remove("show");
+    });
+  }
+
+  // Ascunde automat după ce instalarea s-a finalizat
+  window.addEventListener("appinstalled", () => {
+    banner.classList.remove("show");
+    deferredPrompt = null;
+  });
+})();
+
+
 
