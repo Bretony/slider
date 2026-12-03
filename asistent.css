@@ -479,7 +479,7 @@
   }
 
   .camera-box.is-visible {
-    transform: scale(0.92); /* Dimensiune elegantă ca să nu atingă item6 în dreapta */
+    transform: scale(0.85); /* Dimensiune elegantă ca să nu atingă item6 în dreapta */
   }
 
   .camera-box .card-inner {
