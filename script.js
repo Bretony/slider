@@ -1182,15 +1182,51 @@ cameraBox.addEventListener("click", (e) => {
       qrContainer.innerHTML = `<svg viewBox="0 0 ${n} ${n}" width="100%" height="100%" shape-rendering="crispEdges" style="display:block;background:#ffffff">${rects}</svg>`;
     }
 
+        const qrCloseBtn = document.getElementById("qrCloseBtn");
+    const qrSubtitle = document.getElementById("qrSubtitle");
+
+    function openQRZoom() {
+      qrBannerZone.classList.add("is-zoomed");
+      if (qrSubtitle) qrSubtitle.textContent = "Apasă pe ✕ sau în afara cardului pentru a închide";
+    }
+
+    function closeQRZoom() {
+      qrBannerZone.classList.remove("is-zoomed");
+      if (qrSubtitle) qrSubtitle.textContent = "Apasă pe cod pentru mărire";
+    }
+
     if (qrBannerZone && qrCard) {
+      // Deschide doar când nu este deja mărit
       qrCard.addEventListener("click", (e) => {
-        e.stopPropagation();
-        qrBannerZone.classList.toggle("is-zoomed");
+        if (!qrBannerZone.classList.contains("is-zoomed")) {
+          e.stopPropagation();
+          openQRZoom();
+        }
       });
-      qrBannerZone.addEventListener("click", () => {
-        qrBannerZone.classList.remove("is-zoomed");
+
+      // Butonul X închide imediat
+      if (qrCloseBtn) {
+        qrCloseBtn.addEventListener("click", (e) => {
+          e.stopPropagation();
+          closeQRZoom();
+        });
+      }
+
+      // Click oriunde pe fundalul albastru/întunecat închide imediat
+      qrBannerZone.addEventListener("click", (e) => {
+        if (e.target === qrBannerZone) {
+          closeQRZoom();
+        }
+      });
+
+      // Tasta ESC pe desktop închide imediat
+      document.addEventListener("keydown", (e) => {
+        if (e.key === "Escape" && qrBannerZone.classList.contains("is-zoomed")) {
+          closeQRZoom();
+        }
       });
     }
+
   }
 
   if (document.readyState === "loading") {

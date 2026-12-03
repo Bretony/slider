@@ -438,6 +438,34 @@ nav {
 .qr-banner-zone.is-zoomed .qr-info {
   text-align: center;
 }
+/* Butonul X de închidere (vizibil doar în modul mărit) */
+.qr-close-btn {
+  display: none;
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  border: none;
+  background: orange;
+  color: #1e2711;
+  font-weight: 900;
+  font-size: 1rem;
+  cursor: pointer;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
+  z-index: 10;
+}
+
+.qr-banner-zone.is-zoomed .qr-card {
+  position: relative;
+}
+
+.qr-banner-zone.is-zoomed .qr-close-btn {
+  display: flex;
+}
 
 /* Când se apasă LOGIN, zona QR dispare lin sub container */
 #login-toggle:checked ~ .qr-banner-zone:not(.is-zoomed) {
