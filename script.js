@@ -293,19 +293,17 @@ const applyVisibleWidth = (targetW) => {
   content.style.pointerEvents = showContent ? "auto" : "none";
   drawer.classList.toggle("is-closed", clampedW <= MIN_VISIBLE_W + 10);
 
-
   // Când panoul trapez s-a deschis, aparatul foto se retrage automat după 2 secunde
-    // Când panoul trapez s-a deschis, aparatul foto se retrage automat după 2 secunde
-  const camEl = document.getElementById('cameraBox');
-  if (showContent && camEl && camEl.classList.contains('is-visible')) {
+  // Când panoul trapez s-a deschis, aparatul foto se retrage automat după 2 secunde
+  const camEl = document.getElementById("cameraBox");
+  if (showContent && camEl && camEl.classList.contains("is-visible")) {
     clearTimeout(panelOpenHideCameraTimer);
     panelOpenHideCameraTimer = setTimeout(() => {
-      camEl.classList.remove('is-visible');
+      camEl.classList.remove("is-visible");
       isCaruselPausedByPrompt = false;
     }, 2000);
   }
-
-}
+};
 
 if (drawer && handle && content) {
   let isDragging = false;
@@ -914,8 +912,8 @@ window.hideCameraPrompt = function (resumeCarousel = true) {
 
 if (cameraBox) {
   // Pe telefon (Portrait): dacă aparatul este strâns în iconiță, un tap pe el îl deschide manual
-  cameraBox.addEventListener('click', (e) => {
-    if (!cameraBox.classList.contains('is-visible')) {
+  cameraBox.addEventListener("click", (e) => {
+    if (!cameraBox.classList.contains("is-visible")) {
       e.stopPropagation();
       window.triggerCameraPrompt();
     }
@@ -975,10 +973,46 @@ if (openMenuBtn) {
   });
 }
 
-  // Pe telefon (Portrait): dacă aparatul este strâns în iconiță, un tap pe el îl deschide manual
-  cameraBox.addEventListener('click', (e) => {
-    if (!cameraBox.classList.contains('is-visible')) {
+// Pe telefon (Portrait): dacă aparatul este strâns în iconiță, un tap pe el îl deschide manual
+cameraBox.addEventListener("click", (e) => {
+  if (!cameraBox.classList.contains("is-visible")) {
+    e.stopPropagation();
+    window.triggerCameraPrompt();
+  }
+});
+
+
+// =-==-=-===--=-=-=-=--===--=-=-=-=-=-=-=-=-=--=-==-=-==-==-=-=--=
+// QR Code
+// =-=-=-=-=--==-=-=-=-=-==-=-=-=-=-==--=-=---=-=-=-=-=-=-=-=-=-=-=-=-
+
+
+document.addEventListener("DOMContentLoaded", () => {
+  const qrContainer = document.getElementById("qrcode");
+  const qrBannerZone = document.getElementById("qrBannerZone");
+  const qrCard = document.getElementById("qrCard");
+
+  if (qrContainer && typeof QRCode !== "undefined") {
+    new QRCode(qrContainer, {
+      text: window.location.href, // Link-ul aplicației
+      width: 256,                 // Rezoluție mare pentru claritate la zoom
+      height: 256,
+      colorDark: "#0d47a1",
+      colorLight: "#ffffff",
+      correctLevel: QRCode.CorrectLevel.H // ESENȚIAL pentru sigla din mijloc!
+    });
+  }
+
+  // Click pe card pentru a mări / micșora codul QR
+  if (qrBannerZone && qrCard) {
+    qrCard.addEventListener("click", (e) => {
       e.stopPropagation();
-      window.triggerCameraPrompt();
-    }
-  });
+      qrBannerZone.classList.toggle("is-zoomed");
+    });
+
+    // Click pe fundalul întunecat închide modul mărit
+    qrBannerZone.addEventListener("click", () => {
+      qrBannerZone.classList.remove("is-zoomed");
+    });
+  }
+});

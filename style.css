@@ -312,6 +312,139 @@ nav {
 #login-toggle:checked ~ .container {
   transform: translateY(-144px);
 }
+/* ==========================================================================
+   ZONA QR CODE CU SIGLĂ ÎN CENTRU
+   ========================================================================== */
+.qr-banner-zone {
+  position: fixed;
+  top: 126px;
+  left: 0;
+  width: 100%;
+  height: 128px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 5;
+  transition: opacity 0.4s ease, transform 0.85s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.qr-card {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  background: rgba(255, 255, 255, 0.96);
+  padding: 10px 18px;
+  border-radius: 14px;
+  border: 2px solid #1565c0;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.25);
+  cursor: pointer;
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.qr-card:hover {
+  transform: scale(1.03);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
+}
+
+.qr-wrapper {
+  position: relative;
+  width: 96px;
+  height: 96px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #ffffff;
+  padding: 4px;
+  border-radius: 8px;
+}
+
+#qrcode {
+  width: 100%;
+  height: 100%;
+}
+
+#qrcode img,
+#qrcode canvas {
+  width: 100% !important;
+  height: 100% !important;
+  display: block;
+}
+
+.qr-center-logo {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 24px;
+  height: 24px;
+  object-fit: contain;
+  background-color: #ffffff;
+  padding: 2px;
+  border-radius: 6px;
+  border: 1.5px solid orange;
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.25);
+  pointer-events: none;
+}
+
+.qr-info {
+  display: flex;
+  flex-direction: column;
+  text-align: left;
+  color: #1e2711;
+}
+
+.qr-title {
+  font-weight: 800;
+  font-size: 1rem;
+  color: #1565c0;
+}
+
+.qr-subtitle {
+  font-size: 0.82rem;
+  color: #444;
+  margin-top: 2px;
+}
+
+/* Stare mărită (Zoom) la click pe cardul QR */
+.qr-banner-zone.is-zoomed {
+  inset: 0;
+  height: 100dvh;
+  background: rgba(13, 71, 161, 0.65);
+  backdrop-filter: blur(6px);
+  z-index: 3000;
+}
+
+.qr-banner-zone.is-zoomed .qr-card {
+  flex-direction: column;
+  padding: 24px;
+  gap: 16px;
+  border-width: 3px;
+  border-color: orange;
+}
+
+.qr-banner-zone.is-zoomed .qr-wrapper {
+  width: 220px;
+  height: 220px;
+}
+
+.qr-banner-zone.is-zoomed .qr-center-logo {
+  width: 52px;
+  height: 52px;
+  padding: 4px;
+  border-radius: 10px;
+  border-width: 2px;
+}
+
+.qr-banner-zone.is-zoomed .qr-info {
+  text-align: center;
+}
+
+/* Când se apasă LOGIN, zona QR dispare lin sub container */
+#login-toggle:checked ~ .qr-banner-zone:not(.is-zoomed) {
+  opacity: 0;
+  transform: translateY(-40px);
+  pointer-events: none;
+}
 
 /* ==========================================================================
    CARUSELUL DE POZE (ITEM 1..5) + ITEM 6
@@ -743,6 +876,40 @@ BARA / TEANCUL DE 5 CĂRȚI DE JOC ORIZONTAL (SETUL ACTIV ÎN ALBUM)
     transform: translateY(-58px);
   }
 
+      /* PORTRAIT: Zona QR compactă în spațiul de 58px dintre navbar și container */
+  .qr-banner-zone:not(.is-zoomed) {
+    top: 74px;
+    height: 54px;
+  }
+
+  .qr-banner-zone:not(.is-zoomed) .qr-card {
+    padding: 4px 12px;
+    gap: 10px;
+    border-radius: 10px;
+  }
+
+  .qr-banner-zone:not(.is-zoomed) .qr-wrapper {
+    width: 40px;
+    height: 40px;
+    padding: 2px;
+  }
+
+  .qr-banner-zone:not(.is-zoomed) .qr-center-logo {
+    width: 12px;
+    height: 12px;
+    padding: 1px;
+    border-radius: 3px;
+    border-width: 1px;
+  }
+
+  .qr-banner-zone:not(.is-zoomed) .qr-title {
+    font-size: 0.85rem;
+  }
+
+  .qr-banner-zone:not(.is-zoomed) .qr-subtitle {
+    font-size: 0.72rem;
+  }
+
   /* Zona de drop / tap pe mobil (item6) */
   .item6 {
     width: 170px;
@@ -917,6 +1084,11 @@ BARA / TEANCUL DE 5 CĂRȚI DE JOC ORIZONTAL (SETUL ACTIV ÎN ALBUM)
   #login-toggle:checked ~ .container {
     transform: translateY(-35px);
   }
+   
+      /* LANDSCAPE: Ascunde banner-ul QR de sus (navbar-ul este în stânga) */
+  .qr-banner-zone:not(.is-zoomed) {
+    display: none;
+  }
 
   /* Avatar / zona de drop (item6): dimensiune sincronizată 1:1 cu item3 în prim-plan (165x114px) */
   .item6 {
@@ -946,6 +1118,52 @@ BARA / TEANCUL DE 5 CĂRȚI DE JOC ORIZONTAL (SETUL ACTIV ÎN ALBUM)
     60%, 75%  { transform: translate(13vw, 14px) rotate(8deg) scale(0.96); z-index: 2; opacity: 0.95; }
     80%, 95%  { transform: translate(25vw, 32px) rotate(16deg) scale(0.82); z-index: 1; opacity: 0.88; }
     100%      { transform: translate(-25vw, 32px) rotate(-16deg) scale(0.82); z-index: 1; opacity: 0.88; }
+  }
+
+      /* LANDSCAPE: Poziționează cardul QR în spațiul liber de sub navbar (stânga-jos) */
+  .qr-banner-zone:not(.is-zoomed) {
+    display: flex;
+    top: 75vh;
+    left: 0;
+    width: 22vw;
+    height: 25vh;
+    padding: 4px 6px;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .qr-banner-zone:not(.is-zoomed) .qr-card {
+    width: 95%;
+    height: 90%;
+    padding: 4px 6px;
+    gap: 6px;
+    border-radius: 10px;
+    justify-content: center;
+  }
+
+  .qr-banner-zone:not(.is-zoomed) .qr-wrapper {
+    width: 44px;
+    height: 44px;
+    padding: 2px;
+    flex-shrink: 0;
+  }
+
+  .qr-banner-zone:not(.is-zoomed) .qr-center-logo {
+    width: 13px;
+    height: 13px;
+    padding: 1px;
+    border-radius: 3px;
+    border-width: 1px;
+  }
+
+  /* Pe ecran foarte îngust în stânga, ascundem subtitlul și păstrăm doar titlul scurt */
+  .qr-banner-zone:not(.is-zoomed) .qr-title {
+    font-size: 0.72rem;
+    line-height: 1.1;
+  }
+
+  .qr-banner-zone:not(.is-zoomed) .qr-subtitle {
+    display: none;
   }
 
   /* =========================================================
